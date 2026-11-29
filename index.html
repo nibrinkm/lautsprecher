@@ -23,14 +23,11 @@ h2{font-size:24px;line-height:1.15;margin:0 0 10px;font-weight:800}
 h3{font-size:17px;margin:0 0 6px}
 .lq{font-size:clamp(18px,2vw,22px);font-weight:600;margin:0;max-width:60ch}
 .top{display:flex;gap:16px 28px;justify-content:space-between;align-items:flex-start}
-header.band{position:relative;overflow:hidden;isolation:isolate}
-#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--ink)}
 .self{flex:none;text-align:center;font-size:13px;color:var(--mut)}
 .qr{background:#fff;padding:8px;border-radius:10px;display:inline-block;line-height:0;border:1px solid var(--line)}
 .qr svg{display:block}
 .sit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 .card{background:var(--pan);border-radius:12px;padding:14px 18px}
-.sit .card{background:color-mix(in srgb,var(--pan) 62%,transparent)}
 .card p{margin:0}
 .lab{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
 .map{overflow-x:auto;padding-bottom:6px}
@@ -62,7 +59,7 @@ ul{margin:0;padding-left:20px}li{margin:2px 0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--inf);outline-offset:2px}
 @media(max-width:900px){.grid2,.sit{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.top{flex-direction:column}.self{display:none}.track{grid-template-columns:minmax(0,1fr);min-width:0}.st{text-align:left;padding:10px 0 18px 70px;min-height:76px}.st::before{top:0;bottom:0;left:24px;right:auto;width:12px;height:auto}.st:first-child::before{left:24px;top:30px}.st:last-child::before{left:24px;bottom:auto;height:30px}.dot,.end .dot{left:30px;top:8px}.chips{justify-content:flex-start}.cols{grid-template-columns:minmax(0,1fr)}}
-@media print{#bg{display:none}.self{display:block}}
+@media print{.self{display:block}}
 </style>
 </head>
 <body>
@@ -101,11 +98,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 {
 /* ===== Hier die Links eintragen ===== */
 const LINKS={
- fragen:{titel:'Fragenspeicher',text:'Eure Fragen zur Lernsituation',url:'https://www.taskcards.de/#/board/0519d46c-6d8e-4288-bc99-c9782b5dbdcc?token=3aaf3780-e988-43ac-afc2-38737ae93c36'}
+ fragen:{titel:'Fragenspeicher',text:'Eure Fragen zur Lernsituation',url:''}
 };
 /* Selbstcheck „Das kann ich“: Link zum LearningSnack je Stunde (1 bis 6) */
 const KANN=[
- 'https://www.learningsnacks.de/share/608262/19530feff7fada7215b90951d1bd1fabed0bfc4d', // Stunde 1
+ '', // Stunde 1
  '', // Stunde 2
  '', // Stunde 3
  '', // Stunde 4
@@ -134,26 +131,6 @@ function links(){
 document.addEventListener('click',ev=>{const t=ev.target.closest('button[data-i]');if(!t)return;sel=+t.dataset.i;track();det()});
 document.addEventListener('keydown',ev=>{if(ev.target.closest?.('button[data-i]')&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){sel=Math.max(0,Math.min(S.length-1,sel+(ev.key==='ArrowRight'?1:-1)));track();det();document.querySelector(`button[data-i="${sel}"]`)?.focus()}});
 track();det();links();
-const hd=document.querySelector('header.band'),NS='http://www.w3.org/2000/svg',bg=document.createElementNS(NS,'svg');bg.id='bg';bg.setAttribute('aria-hidden','true');hd.prepend(bg);
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let geo=null;
-function field(){const W=hd.clientWidth,H=hd.clientHeight;if(!W||!H)return;
- const mx=W*.36,my=H*.40,d=Math.max(26,Math.min(W,H)*.09),P=[[mx+d,my,1],[mx-d,my,-1]],xm=W*.68;
- const F=(x,y)=>{let ex=0,ey=0;for(const[px,py,q]of P){const dx=x-px,dy=y-py,r=Math.hypot(dx,dy)**3||1;ex+=q*dx/r;ey+=q*dy/r}const l=Math.hypot(ex,ey)||1;return[ex/l,ey/l]};
- let ls='';const n=22;
- for(let i=0;i<n;i++){const a=(i+.5)/n*2*Math.PI;let x=mx+d+6*Math.cos(a),y=my+6*Math.sin(a);const pts=[`${x.toFixed(1)},${y.toFixed(1)}`];
-  for(let k=0;k<1400;k++){const[u,v]=F(x,y);x+=u*3;y+=v*3;if(k%2)pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);if(Math.hypot(x-(mx-d),y-my)<6||x<-60||x>W*.7||y<-60||y>H+60)break}
-  ls+=`<polyline points="${pts.join(' ')}"/>`}
- bg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- bg.innerHTML=`<defs><linearGradient id="gf" x1="0" x2="${W}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".46" stop-color="#fff"/><stop offset=".64" stop-color="#000"/></linearGradient><mask id="mf"><rect width="${W}" height="${H}" fill="url(#gf)"/></mask><linearGradient id="gs" x1="${xm}" x2="${W}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="ms"><rect width="${W}" height="${H}" fill="url(#gs)"/></mask></defs>
- <g mask="url(#mf)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" opacity=".22">${ls}</g>
- <g opacity=".4"><rect x="${mx-d-10}" y="${my-9}" width="${d+10}" height="18" fill="var(--kon)"/><rect x="${mx}" y="${my-9}" width="${d+10}" height="18" fill="var(--dur)"/></g>
- <g id="snd" mask="url(#ms)" fill="none" stroke="var(--inf)" opacity=".2"></g>`;
- geo={W,H,my,xm};snd(0)}
-function snd(t){if(!geo)return;const{W,H,my,xm}=geo,g=bg.querySelector('#snd');if(!g)return;const sp=Math.max(36,W*.035),sh=(t*.03)%sp,wob=calm?0:Math.sin(t*.006)*4;let s=`<path d="M${xm+wob},${my-H*.28} Q${xm+H*.12+wob},${my} ${xm+wob},${my+H*.28}" stroke-width="4"/>`;
- for(let r=sp*.6+sh;r<W-xm+sp;r+=sp){const a=.75,x0=xm+r*Math.cos(a),y0=my-r*Math.sin(a),y1=my+r*Math.sin(a);s+=`<path d="M${x0.toFixed(1)},${y0.toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${x0.toFixed(1)},${y1.toFixed(1)}" stroke-width="2.5"/>`}
- g.innerHTML=s}
-const ro=new ResizeObserver(field);ro.observe(hd);field();
-if(!calm){let lt=0;const loop=now=>{if(now-lt>40){lt=now;snd(now)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 }
 </script>
