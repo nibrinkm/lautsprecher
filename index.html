@@ -39,7 +39,7 @@ h3{font-size:17px;margin:0 0 6px}
 .dot.on{background:var(--inf);color:#fff}
 .end .dot{width:52px;height:52px;top:4px;border-color:var(--ink);background:var(--ink);color:var(--bg);cursor:default}
 .st:first-child .dot{cursor:default}
-.st h3{font-size:15px;line-height:1.25;margin:0 0 4px}
+.st h3{font-size:15px;line-height:1.25;margin:0 0 4px;hyphens:auto;overflow-wrap:break-word}
 .st .who{font-size:13px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--bg)}
@@ -111,12 +111,12 @@ const KANN=[
 ];
 /* ==================================== */
 const S=[
-{titel:'Was steckt im Lautsprecher?',leitfrage:'Wie ist ein Lautsprecher aufgebaut, und wie lässt sich ein Magnetfeld beschreiben?',inhalte:['Handlungssituation klären, Kriterien für den Wettbewerb sammeln','Lautsprecher-Chassis untersuchen: Bauteile benennen','Pole und Kräfte zwischen Magneten, Elementarmagnete','Feldlinienbilder mit Eisenfeilspänen und Kompassnadeln','Magnetfeld mit dem Smartphone messen','Vergleich elektrisches und magnetisches Feld'],produkt:'Feldlinienbilder und Kriterienliste',begriffe:['Magnetpole','Feldlinien','Magnetfeld']},
+{titel:'Was steckt im Lautsprecher?',leitfrage:'Worum geht es im Wettbewerb, und wie ist ein Lautsprecher aufgebaut?',inhalte:['Handlungssituation und Wettbewerb kennenlernen','Überblick über die Lernsituation mit dem Advance Organizer','Kriterien für den Wettbewerb sammeln','Aufbau eines echten Lautsprechers untersuchen','Bauteile und ihre Aufgaben mit der Animation erklären'],produkt:'Kriterienliste und beschriftete Skizze des Lautsprecheraufbaus',begriffe:['Wettbewerb','Membran','Schwingspule','Magnet']},
+{titel:'Wie sieht das Feld des Lautsprechermagneten aus?',leitfrage:'Wie lässt sich das Magnetfeld des Lautsprechermagneten sichtbar machen und beschreiben?',inhalte:['Pole und Kräfte zwischen Magneten','Feldlinienbilder mit Eisenfeilspänen','Feldrichtung mit Kompassnadeln bestimmen','Magnetfeld mit dem Smartphone messen','Vergleich elektrisches und magnetisches Feld'],produkt:'Feldlinienbilder und Vergleichstabelle E-Feld/B-Feld',begriffe:['Magnetpole','Feldlinien','Magnetfeld']},
 {titel:'Warum bewegt sich die Membran?',leitfrage:'Wie entsteht aus Strom eine Kraft auf die Schwingspule?',inhalte:['Versuch von Oersted: Strom erzeugt ein Magnetfeld','Rechte-Faust-Regel: Magnetfeld von Leiter und Spule','Leiterschaukel: Kraft auf einen stromdurchflossenen Leiter','Drei-Finger-Regel','Batterie am Lautsprecher: Die Membran springt vor oder zurück'],produkt:'Erklärskizze: Warum bewegt sich die Membran?',begriffe:['Oersted','Drei-Finger-Regel','Kraft auf Leiter']},
-{titel:'Wie stark drückt die Spule?',leitfrage:'Wovon hängt die Kraft auf die Spule ab – und was heißt das für unseren Lautsprecher?',inhalte:['Vermutungen: Wovon hängt die Kraft ab?','Stromwaage: Aufbau und Messprinzip','Messreihen F(I) und F(l) auswerten','Magnetische Flussdichte B = F / (I · l), Einheit Tesla','Bauregeln für unseren Lautsprecher ableiten'],produkt:'Bauregeln für unseren Lautsprecher',begriffe:['Stromwaage','Flussdichte B','Tesla']},
-{titel:'Wir bauen unseren Lautsprecher',leitfrage:'Welche Bauweise wählen wir, und wie setzen wir sie um?',inhalte:['Bauplan je Gruppe: Windungszahl, Magnet und Membran festlegen und begründen','Bau nach Videoanleitung: Spule wickeln, Magnet und Membran befestigen','Anschluss an Verstärkermodul und Smartphone, erster Test','Bau mit Fotos dokumentieren'],produkt:'Prototyp des Lautsprechers mit Bauplan',begriffe:['Schwingspule','Membran','Bauplan']},
-{titel:'Wie gut ist unser Lautsprecher?',leitfrage:'Erfüllt unser Lautsprecher die Kriterien, und wie machen wir ihn lauter?',inhalte:['Lautstärke messen: gleicher Ton, gleicher Abstand','Eine Größe gezielt verändern, z. B. Windungszahl oder Magnet','Ergebnisse mit unseren Bauregeln vergleichen','Lautsprecher verbessern'],produkt:'Messprotokoll und verbesserter Lautsprecher',begriffe:['Schallpegel','Variablenkontrolle']},
-{titel:'Wettbewerb und Ausblick',leitfrage:'Welcher Kurs hat die besseren Lautsprecher – und können wir erklären, warum?',inhalte:['Steckbrief fertigstellen','Kursvergleich: Lautstärke messen, Steckbriefe bewerten','Rückblick auf die Leitfrage','Ausblick: Kann ein Lautsprecher auch ein Mikrofon sein?'],produkt:'Steckbrief und Ergebnis des Kursvergleichs',begriffe:['Steckbrief','Kursvergleich']}];
+{titel:'Wie stark drückt die Spule?',leitfrage:'Wovon hängt die Kraft auf die Spule ab – und was heißt das für unseren Lautsprecher?',inhalte:['Vermutungen: Wovon hängt die Kraft ab?','Stromwaage: Aufbau und Messprinzip','Messreihen F(I) und F(l) auswerten','Kraft auf den Leiter: F = B · I · l','Magnetische Flussdichte B, Einheit Tesla','Bauregeln für unseren Lautsprecher ableiten'],produkt:'Bauregeln für unseren Lautsprecher',begriffe:['Stromwaage','Flussdichte B','Tesla']},
+{titel:'Wir bauen unseren Lautsprecher',leitfrage:'Welche Bauweise wählen wir, und wie setzen wir sie um?',inhalte:['Bauplan je Gruppe: Windungszahl, Magnet und Membran festlegen und begründen','Bau nach Videoanleitung: Spule wickeln, Magnet und Membran befestigen','Anschluss an Verstärkermodul und Smartphone, erster Test','Bau mit Fotos dokumentieren'],produkt:'Fertiger Lautsprecher mit Bauplan',begriffe:['Schwingspule','Membran','Bauplan']},
+{titel:'Testen, Wettbewerb und Rückblick',leitfrage:'Welcher Kurs hat die besseren Lautsprecher – und können wir erklären, warum?',inhalte:['Lautstärke messen: gleicher Ton, gleicher Abstand','Kursvergleich: Lautsprecher und Steckbriefe bewerten','Rückblick auf die Leitfrage','Feedback zur Lernsituation'],produkt:'Steckbrief, Ergebnis des Kursvergleichs und Feedback',begriffe:['Schallpegel','Kursvergleich','Feedback']}];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sel=0;
@@ -131,7 +131,6 @@ function links(){
 document.addEventListener('click',ev=>{const t=ev.target.closest('button[data-i]');if(!t)return;sel=+t.dataset.i;track();det()});
 document.addEventListener('keydown',ev=>{if(ev.target.closest?.('button[data-i]')&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){sel=Math.max(0,Math.min(S.length-1,sel+(ev.key==='ArrowRight'?1:-1)));track();det();document.querySelector(`button[data-i="${sel}"]`)?.focus()}});
 track();det();links();
-
 }
 </script>
 </body>
