@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--inf);outline-offset
 <p class="lq">Ein Lautsprecher mit einfachen Mitteln – und wie wird er lauter als der des anderen Kurses?</p>
 </div><div class="self" id="self"></div></div>
 <div class="sit">
-<div class="card"><p class="lab">Handlungssituation</p><p>Unser Physikkurs tritt gegen den Parallelkurs an: Welcher Kurs baut aus einfachen Materialien die besseren Lautsprecher? Jede Gruppe baut aus Kupferlackdraht, einem Magneten und einem Pappbecher einen Lautsprecher, der Musik vom Smartphone abspielt. Am Ende wird gemessen und bewertet: Welcher Lautsprecher ist am lautesten, und welche Gruppe kann am besten erklären, warum er funktioniert? Dafür müssen wir zuerst verstehen, was im Inneren eines Lautsprechers passiert.</p></div>
+<div class="card"><p class="lab">Handlungssituation</p><p>Unser Physikkurs tritt gegen den Parallelkurs an: Welcher Kurs baut aus einfachen Materialien die besseren Lautsprecher? Jede Gruppe baut mit einfachen Mitteln einen Lautsprecher, der Musik abspielt. Am Ende wird gemessen und bewertet: Welcher Lautsprecher ist am lautesten, und welche Gruppe kann am besten erklären, warum er funktioniert? Dafür müssen wir zuerst verstehen, was im Inneren eines Lautsprechers passiert.</p></div>
 <div class="card"><p class="lab">Handlungsergebnis</p><p>Ein funktionsfähiger DIY-Lautsprecher je Gruppe mit Steckbrief: beschrifteter Aufbau, Erklärung der Funktionsweise, begründete Bauentscheidungen und Messwerte zur Lautstärke für den Kursvergleich.</p></div>
 </div>
 </div></header>
@@ -78,12 +78,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--inf);outline-offset
 <article id="det"></article>
 <div class="side">
 <div class="card"><h3>Bewertungskriterien im Wettbewerb</h3><ul>
-<li>Der Lautsprecher spielt Musik vom Smartphone hörbar ab.</li>
+<li>Der Lautsprecher spielt Musik hörbar ab.</li>
 <li>Die Lautstärke ist gemessen und dokumentiert.</li>
 <li>Der Aufbau ist im Steckbrief beschriftet skizziert.</li>
 <li>Die Funktionsweise ist physikalisch korrekt erklärt.</li>
 <li>Die Bauentscheidungen sind physikalisch begründet.</li>
-<li>Der Aufbau ist sicher: nur Kleinspannung über das Verstärkermodul.</li>
 </ul></div>
 <div class="links" id="links"></div>
 </div>
@@ -111,11 +110,11 @@ const KANN=[
 ];
 /* ==================================== */
 const S=[
-{titel:'Was steckt im Lautsprecher?',leitfrage:'Worum geht es im Wettbewerb, und wie ist ein Lautsprecher aufgebaut?',inhalte:['Handlungssituation und Wettbewerb kennenlernen','Überblick über die Lernsituation mit dem Advance Organizer','Kriterien für den Wettbewerb sammeln','Aufbau eines echten Lautsprechers untersuchen','Bauteile und ihre Aufgaben mit der Animation erklären'],produkt:'Kriterienliste und beschriftete Skizze des Lautsprecheraufbaus',begriffe:['Wettbewerb','Membran','Schwingspule','Magnet']},
+{titel:'Was steckt im Lautsprecher?',leitfrage:'Worum geht es im Wettbewerb, und wie ist ein Lautsprecher aufgebaut?',inhalte:['Handlungssituation und Wettbewerb kennenlernen','Überblick über die Lernsituation mit dem Advanced Organizer','Kriterien für den Wettbewerb sammeln','Aufbau eines echten Lautsprechers untersuchen','Bauteile und ihre Aufgaben erklären'],produkt:'Kriterienliste und beschriftete Skizze des Lautsprecheraufbaus',begriffe:['Wettbewerb','Membran','Schwingspule','Magnet']},
 {titel:'Wie sieht das Feld des Lautsprechermagneten aus?',leitfrage:'Wie lässt sich das Magnetfeld des Lautsprechermagneten sichtbar machen und beschreiben?',inhalte:['Pole und Kräfte zwischen Magneten','Feldlinienbilder mit Eisenfeilspänen','Feldrichtung mit Kompassnadeln bestimmen','Magnetfeld mit dem Smartphone messen','Vergleich elektrisches und magnetisches Feld'],produkt:'Feldlinienbilder und Vergleichstabelle E-Feld/B-Feld',begriffe:['Magnetpole','Feldlinien','Magnetfeld']},
 {titel:'Warum bewegt sich die Membran?',leitfrage:'Wie entsteht aus Strom eine Kraft auf die Schwingspule?',inhalte:['Versuch von Oersted: Strom erzeugt ein Magnetfeld','Rechte-Faust-Regel: Magnetfeld von Leiter und Spule','Leiterschaukel: Kraft auf einen stromdurchflossenen Leiter','Drei-Finger-Regel','Batterie am Lautsprecher: Die Membran springt vor oder zurück'],produkt:'Erklärskizze: Warum bewegt sich die Membran?',begriffe:['Oersted','Drei-Finger-Regel','Kraft auf Leiter']},
 {titel:'Wie stark drückt die Spule?',leitfrage:'Wovon hängt die Kraft auf die Spule ab – und was heißt das für unseren Lautsprecher?',inhalte:['Vermutungen: Wovon hängt die Kraft ab?','Stromwaage: Aufbau und Messprinzip','Messreihen F(I) und F(l) auswerten','Kraft auf den Leiter: F = B · I · l','Magnetische Flussdichte B, Einheit Tesla','Bauregeln für unseren Lautsprecher ableiten'],produkt:'Bauregeln für unseren Lautsprecher',begriffe:['Stromwaage','Flussdichte B','Tesla']},
-{titel:'Wir bauen unseren Lautsprecher',leitfrage:'Welche Bauweise wählen wir, und wie setzen wir sie um?',inhalte:['Bauplan je Gruppe: Windungszahl, Magnet und Membran festlegen und begründen','Bau nach Videoanleitung: Spule wickeln, Magnet und Membran befestigen','Anschluss an Verstärkermodul und Smartphone, erster Test','Bau mit Fotos dokumentieren'],produkt:'Fertiger Lautsprecher mit Bauplan',begriffe:['Schwingspule','Membran','Bauplan']},
+{titel:'Wir bauen unseren Lautsprecher',leitfrage:'Welche Bauweise wählen wir, und wie setzen wir sie um?',inhalte:['Bauplan je Gruppe: Windungszahl, Magnet und Membran festlegen und begründen','Bau nach Videoanleitung: Spule wickeln, Magnet und Membran befestigen','Erster Test','Bau mit Fotos dokumentieren'],produkt:'Fertiger Lautsprecher mit Bauplan',begriffe:['Schwingspule','Membran','Bauplan']},
 {titel:'Testen, Wettbewerb und Rückblick',leitfrage:'Welcher Kurs hat die besseren Lautsprecher – und können wir erklären, warum?',inhalte:['Lautstärke messen: gleicher Ton, gleicher Abstand','Kursvergleich: Lautsprecher und Steckbriefe bewerten','Rückblick auf die Leitfrage','Feedback zur Lernsituation'],produkt:'Steckbrief, Ergebnis des Kursvergleichs und Feedback',begriffe:['Schallpegel','Kursvergleich','Feedback']}];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
