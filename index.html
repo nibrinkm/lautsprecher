@@ -100,6 +100,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const LINKS={
  fragen:{titel:'Fragenspeicher',text:'Eure Fragen zur Lernsituation',url:'https://www.taskcards.de/#/board/0519d46c-6d8e-4288-bc99-c9782b5dbdcc?token=3aaf3780-e988-43ac-afc2-38737ae93c36'}
 };
+/* Arbeitsblätter je Stunde (1 bis 6): Link und Hinweistext */
+const AB=[
+ {url:'https://nibrinkm.github.io/lautsprecher/M2-Aufbau-Lautsprecher.html',text:'Hier geht es zum Arbeitsblatt zum Aufbau des Lautsprechers. Lade die fertige PDF anschließend in Moodle hoch.'}, // Stunde 1
+ null, // Stunde 2
+ null, // Stunde 3
+ null, // Stunde 4
+ null, // Stunde 5
+ null  // Stunde 6
+];
 /* Selbstcheck „Das kann ich“: Link zum LearningSnack je Stunde (1 bis 6) */
 const KANN=[
  'https://www.learningsnacks.de/share/608262/19530feff7fada7215b90951d1bd1fabed0bfc4d', // Stunde 1
@@ -124,7 +133,7 @@ function qr(url,px){try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.
 function track(){
  const st=S.map((s,i)=>`<li class="st"><button class="dot${i===sel?' on':''}" data-i="${i}" aria-label="Stunde ${i+1}: ${esc(s.titel)}" aria-pressed="${i===sel}">${i+1}</button><h3>${esc(s.titel)}</h3><div class="chips">${s.begriffe.map(b=>`<span class="chip">${esc(b)}</span>`).join('')}</div></li>`).join('');
  $('track').innerHTML=`<li class="st"><span class="dot" aria-hidden="true">▶</span><h3>Start</h3><div class="who">Wettbewerb gegen den Parallelkurs</div></li>${st}<li class="st end"><span class="dot" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 9h5l7-6v20l-7-6H3z" fill="currentColor"/><path d="M18 8q3 5 0 10M21 5q5 8 0 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><h3>Ziel</h3><div class="who">Unser DIY-Lautsprecher mit Steckbrief</div></li>`}
-function det(){const s=S[sel];$('det').innerHTML=`<div class="det"><h2>Stunde ${sel+1}: ${esc(s.titel)}</h2><p class="q">${esc(s.leitfrage)}</p><div class="cols"><div><h3>Darum geht es</h3><ul>${s.inhalte.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Ergebnis der Stunde</h3><p style="margin:0">${esc(s.produkt)}</p></div></div><div class="ck"><div><h3>Das kann ich</h3><p style="margin:0;font-size:15px">Mach am Ende der Stunde deinen Selbstcheck: Scanne den Code oder tippe auf den Link.</p></div>${/^https:\/\//.test(KANN[sel]||'')?`<div style="text-align:center"><a class="qr" href="${esc(KANN[sel])}" target="_blank" rel="noopener" aria-label="Selbstcheck Stunde ${sel+1} öffnen">${qr(KANN[sel],120)}</a><p style="font-size:13px;margin:6px 0 0"><a href="${esc(KANN[sel])}" target="_blank" rel="noopener">Selbstcheck öffnen</a></p></div>`:'<p class="soon" style="padding:0">Link folgt</p>'}</div></div>`}
+function det(){const s=S[sel];$('det').innerHTML=`<div class="det"><h2>Stunde ${sel+1}: ${esc(s.titel)}</h2><p class="q">${esc(s.leitfrage)}</p><div class="cols"><div><h3>Darum geht es</h3><ul>${s.inhalte.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Ergebnis der Stunde</h3><p style="margin:0">${esc(s.produkt)}</p></div></div>${AB[sel]&&/^https:\/\//.test(AB[sel].url)?`<div class="ck"><div><h3>Arbeitsblatt</h3><p style="margin:0;font-size:15px">${esc(AB[sel].text)}</p></div><div style="text-align:center"><a class="qr" href="${esc(AB[sel].url)}" target="_blank" rel="noopener" aria-label="Arbeitsblatt öffnen">${qr(AB[sel].url,120)}</a><p style="font-size:13px;margin:6px 0 0"><a href="${esc(AB[sel].url)}" target="_blank" rel="noopener">Arbeitsblatt öffnen</a></p></div></div>`:''}<div class="ck"><div><h3>Das kann ich</h3><p style="margin:0;font-size:15px">Mach am Ende der Stunde deinen Selbstcheck: Scanne den Code oder tippe auf den Link.</p></div>${/^https:\/\//.test(KANN[sel]||'')?`<div style="text-align:center"><a class="qr" href="${esc(KANN[sel])}" target="_blank" rel="noopener" aria-label="Selbstcheck Stunde ${sel+1} öffnen">${qr(KANN[sel],120)}</a><p style="font-size:13px;margin:6px 0 0"><a href="${esc(KANN[sel])}" target="_blank" rel="noopener">Selbstcheck öffnen</a></p></div>`:'<p class="soon" style="padding:0">Link folgt</p>'}</div></div>`}
 function links(){
  $('links').innerHTML=Object.values(LINKS).map(l=>`<div class="card"><h3>${esc(l.titel)}</h3><p style="font-size:14px;margin:0 0 8px">${esc(l.text)}</p>${/^https:\/\//.test(l.url)?`<a class="qr" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.titel)} öffnen">${qr(l.url,132)}</a><p style="font-size:13px;margin-top:6px"><a href="${esc(l.url)}" target="_blank" rel="noopener">Link öffnen</a></p>`:'<p class="soon">Link folgt</p>'}</div>`).join('');
  const me=location.href.split('#')[0];$('self').innerHTML=/^https?:\/\//.test(me)?`<div class="qr">${qr(me,124)}</div><div style="margin-top:4px">Diese Seite</div>`:''}
