@@ -262,7 +262,7 @@ const KEY='ab-stationen-magnetfeld';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ITEMS=['1-Cent-Münze','2-Cent-Münze','5-Cent-Münze','10-Cent-Münze','Eisennagel','Alukugel','Kupferdraht'];
-const VG=[['Wodurch entsteht das Feld?','durch elektrische Ladungen'],['Womit kann man das Feld sichtbar machen oder nachweisen?','mit Grießkörnern in Öl oder einer Probeladung'],['Wo beginnen und enden die Feldlinien?','Sie beginnen an positiven und enden an negativen Ladungen.'],['Gibt es einzelne „Pole“?','ja: einzelne positive oder negative Ladungen'],['Auf welche Körper wirkt eine Kraft?','auf elektrisch geladene Körper']];
+const VG=[['Womit kann man das Feld sichtbar machen oder nachweisen?','mit Grießkörnern in Öl oder einer Probeladung'],['Wo beginnen und enden die Feldlinien?','Sie beginnen an positiven und enden an negativen Ladungen.'],['Gibt es einzelne „Pole“?','ja: einzelne positive oder negative Ladungen'],['Auf welche Körper wirkt eine Kraft?','auf elektrisch geladene Körper']];
 /* Kompasspositionen: x,y in der Skizze */
 const POS=[['A',130,70],['B',300,55],['C',470,70],['D',95,230],['E',505,230],['F',130,390],['G',300,405],['H',470,390]];
 const LT2=[['Der Nordpol einer Kompassnadel zeigt zum ',['Nordpol','Südpol'],1,' des Magneten.'],['Die Richtung des Magnetfelds ist die Richtung, in die der ',['Nordpol','Südpol'],0,' einer Kompassnadel zeigt.'],['Außerhalb des Magneten verlaufen die Feldlinien vom ',['Nordpol','Südpol'],0,' zum '],['',['Nordpol','Südpol'],1,'.']];
@@ -330,7 +330,7 @@ function prep(){if(prepped)return;prepped=true;
  boxes.forEach(box=>{const k=box.dataset.cv,c=document.createElement('canvas');c.width=800;c.height=600;render(k,c.getContext('2d'),800,600,4);const im=document.createElement('img');im.src=c.toDataURL('image/png');im.className='printonly pp';im.style.cssText='width:100%;border:1px solid #999';box.after(im)});
  document.querySelectorAll('textarea').forEach(ta=>{const d=document.createElement('div');d.className='printonly pp';d.style.cssText='white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:6px 8px;min-height:2.2em';d.textContent=ta.value;ta.after(d);ta.classList.add('noprint')});
  document.querySelectorAll('select').forEach(s=>{const d=document.createElement(s.closest('.lt')?'span':'div');d.className='printonly pp';if(d.tagName==='SPAN')d.style.cssText='display:inline;font-weight:700;text-decoration:underline';d.textContent=s.value?s.options[s.selectedIndex].text:'___';s.after(d);s.classList.add('noprint')});
- const r=$('res');if(!S.f.vg0&&!S.f.vg1&&!S.f.vg2&&!S.f.vg3&&!S.f.vg4)r.classList.add('noprint')}
+ const r=$('res');if(!VG.some((v,i)=>S.f['vg'+i]))r.classList.add('noprint')}
 function unprep(){if(!prepped)return;prepped=false;document.querySelectorAll('.pp').forEach(e=>e.remove());document.querySelectorAll('textarea.noprint,select.noprint').forEach(t=>t.classList.remove('noprint'));$('res').classList.remove('noprint')}
 window.addEventListener('beforeprint',prep);window.addEventListener('afterprint',unprep);
 document.addEventListener('pointerdown',e=>{if(prepped&&!e.target.closest('#b-pdf'))unprep()},true);
