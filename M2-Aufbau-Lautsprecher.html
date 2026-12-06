@@ -220,7 +220,6 @@ window.addEventListener('pagehide',()=>{clearTimeout(tm);flush()});document.addE
 $('fnt').innerHTML=PARTS.map(([n],i)=>`<tr><td>${n}</td><td><select data-k="fn${i}" aria-label="Aufgabe von ${n}"><option value="">– bitte wählen –</option>${S.fnOpts.map(j=>`<option value="${j}">${PARTS[j][1]}</option>`).join('')}</select></td></tr>`).join('');
 /* Teil 5 Lückentext */
 $('lt').innerHTML=LT.map((s,i)=>esc(s)+(i<GAPS.length?`<input class="gap" type="text" data-k="g${i}" aria-label="Lücke ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`:'')).join('');
-if(!S.f.datum)S.f.datum=new Date().toLocaleDateString('de-DE');
 document.querySelectorAll('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!==undefined)el.value=S.f[el.dataset.k]});
 document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k){S.f[k]=e.target.value;e.target.classList.remove('ok','no');doneCheck();save()}});
 document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){S.f[e.target.dataset.k]=e.target.value;e.target.classList.remove('ok','no');doneCheck();save()}});

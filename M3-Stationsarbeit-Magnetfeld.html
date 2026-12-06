@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationsarbeit Magnetfeld</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111;--mut:#555;--line:#cfd3d8;--pan:#f3f5f6;--inf:#058a8a;--desk:#e9ecef;--ok:#00a05a;--bad:#d62828}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:17px/1.45 Calibri,Carlito,"Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
+.w{max-width:980px;margin:clamp(0px,2vw,24px) auto;padding:clamp(14px,2.5vw,28px);background:#fff;border:2px solid #111;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.hd{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(0,2.4fr) minmax(0,1.4fr);border:1.5px solid #111;margin-bottom:12px}
+.hd>div{padding:8px 10px;min-width:0}
+.hd .logo{display:flex;align-items:center;border-right:1.5px solid #111}
+.hd .logo img{width:100%;max-width:150px;height:auto}
+.hd .mid{text-align:center;border-right:1.5px solid #111;display:flex;flex-direction:column;justify-content:center;font-size:15px;line-height:1.3}
+.hd .mid b{font-size:16px}
+.hd .rt{padding:0;display:grid;grid-template-rows:1fr 1fr}
+.hd .rt div{padding:4px 8px;display:flex;align-items:center;gap:6px}
+.hd .rt div+div{border-top:1.5px solid #111}
+.hd .rt label{margin:0;font-size:14px;color:#111;flex:none}
+.hd .rt input{border:0;border-bottom:1px dotted #999;border-radius:0;padding:4px 2px;font-size:16px}
+.ft{display:flex;justify-content:space-between;border-top:1px solid #111;margin-top:18px;padding-top:4px;font-size:12px;color:#555}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hd .mid{grid-column:1/-1;grid-row:2;border-right:0;border-top:1.5px solid #111}}
+h1{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 8px;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:700}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px}
+.lq{font-size:20px;font-weight:600;margin:0 0 14px}
+.card{background:var(--pan);border-radius:12px;padding:14px 16px;margin:12px 0}
+label{font-size:14px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--inf);outline-offset:2px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--inf);border-color:var(--inf);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{flex:1 1 130px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs .done::after{content:"✓";color:var(--ok);font-weight:800}
+.st{display:none}.st.on{display:block}
+.task{border-left:6px solid var(--inf);padding-left:12px}
+.safe{border-left:6px solid var(--bad);padding-left:12px}
+.time{font-size:14px;color:var(--mut);font-weight:600}
+ol,ul{margin:0 0 8px;padding-left:22px}li{margin:3px 0}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.pic{max-width:100%;max-height:340px;width:auto;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.cap{font-size:13px;color:var(--mut);margin-top:4px}
+.cvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cvb h4{margin:0 0 4px;font-size:15px}
+.cv{position:relative;width:100%;aspect-ratio:4/3;border:2px solid var(--line);border-radius:10px;background:#fff;touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row button{min-height:38px;font-size:14px;padding:4px 10px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{background:var(--pan);font-size:15px}
+td textarea{min-height:64px;border-width:1px}
+td input[type=text],td select{border-width:1px;padding:6px 8px}
+.tblwrap{overflow-x:auto}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px}
+.ph{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.ph img{width:100%;height:auto;display:block;border-radius:4px}
+.ph input{margin-top:6px;font-size:15px;padding:6px 8px}
+.ph .x{min-height:30px;font-size:13px;padding:2px 8px;margin-top:6px;border-width:1px}
+.add input{display:none}
+.plate{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:560px}
+.plate svg{display:block;width:100%;height:auto}
+.plate .cp{cursor:pointer}
+.fb{font-weight:600;min-height:24px;margin-top:6px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.lt{line-height:2.4}
+.lt select{display:inline-block;width:auto;padding:2px 8px}
+.lt select.ok{border-color:var(--ok)}.lt select.no{border-color:var(--bad)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.msg{font-size:14px;color:var(--mut);min-height:20px;margin-top:6px}
+.note{font-size:14px;color:var(--mut)}
+.res{display:inline-block;background:#fff4d6;border:1px solid #e0b84a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.thumbs{display:flex;gap:12px;margin:6px 0 4px}
+.thumbs button{font-size:34px;min-width:72px;min-height:64px;justify-content:center;border-color:var(--line)}
+.thumbs button[aria-checked=true]{border-color:var(--inf);background:#e3f4f4;box-shadow:0 0 0 2px var(--inf)}
+.printonly{display:none}
+@media print{
+ body{font-size:12pt;background:#fff;color:#000}
+ .w{box-shadow:none;margin:0;max-width:none}
+ .tabs,.add,.foot,.ph .x,button,.noprint,details,.cv{display:none!important}
+ .st{display:block!important;break-before:page}
+ .st:first-of-type{break-before:auto}
+ .st.empty{display:none!important}
+ .card{background:#fff;border:1px solid #bbb}
+ .printonly{display:block}
+ .ph,.plate,.pic,tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="hd">
+<div class="logo"><img src="data:image/png;base64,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" alt="BBS-Logo"></div>
+<div class="mid"><b>Physik TG12</b><span>Lernsituation: Wir bauen einen Lautsprecher</span><span>Arbeitsblatt: Stationsarbeit Magnetfeld</span></div>
+<div class="rt"><div><label for="g-nm">Name:</label><input type="text" id="g-nm" data-k="name"></div><div><label for="g-dt">Datum:</label><input type="text" id="g-dt" data-k="datum"></div></div>
+</div>
+<p class="note noprint">Deine Eingaben bleiben erhalten, auch wenn du zwischen den Reitern wechselst oder die Seite neu lädst. Am Ende kannst du alles als PDF exportieren.</p>
+<h1>Wie sieht das Feld des Lautsprechermagneten aus?</h1>
+<p class="lq">Im Lautsprecher sitzt ein starker Magnet. Bevor wir verstehen, warum sich die Membran bewegt, untersuchen wir an vier Stationen, wie ein Magnetfeld aussieht und wie stark es ist.</p>
+<div class="card noprint"><p><b>So arbeitet ihr:</b> In Gruppen, etwa 15 Minuten pro Station. Die Reihenfolge der Stationen ist egal. Ihr arbeitet zusammen, aber jede Person füllt ihr eigenes Arbeitsblatt aus.</p><p style="margin:0"><b>Farbcode:</b> <span style="color:#c62828;font-weight:700">Rot = Nordpol (N)</span>, <span style="color:#2e7d32;font-weight:700">Grün = Südpol (S)</span>.</p></div>
+</header>
+
+<nav class="tabs noprint" role="tablist" id="tabs"></nav>
+
+<section class="st" id="t1" data-t="Station 1">
+<h2>Station 1: Feldlinienbilder</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
+<div class="task">
+<p><b>Ziel:</b> Ihr macht das Magnetfeld verschiedener Magnete sichtbar.</p>
+<p><b>Material:</b> Magnetnadel-Platte, Stabmagnet, Hufeisenmagnet, Zylindermagnet (Ringmagnet), 3D-Zylinder mit Eisenfeilspänen</p>
+<ol>
+<li>Legt nacheinander den <b>Stabmagneten</b>, den <b>Hufeisenmagneten</b> und den <b>Zylindermagneten</b> unter bzw. auf die Magnetnadel-Platte. Klopft leicht auf die Platte, damit sich die Nadeln ausrichten.</li>
+<li>Fotografiert jedes Nadelbild von oben.</li>
+<li>Zeichnet zu jedem Magneten die <b>Feldlinien</b>: Linien, die den Nadeln folgen, mit Pfeilen in Richtung des Nordpols der Nadeln.</li>
+<li>Steckt den Stabmagneten in den <b>3D-Zylinder</b> und betrachtet die Eisenfeilspäne von allen Seiten.</li>
+</ol>
+</div>
+<h3>Fotos</h3>
+<div class="photos" data-p="s1"></div>
+<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s1"></label>
+<h3>Feldlinien zeichnen</h3>
+<p class="note noprint">Mit Finger, Stift oder Maus zeichnen.</p>
+<div class="cvs">
+<div class="cvb"><h4>Stabmagnet</h4><div class="cv" data-cv="stab"><canvas aria-label="Zeichenfläche Stabmagnet"></canvas></div><div class="row noprint"><button data-undo="stab">↶ Rückgängig</button><button data-clr="stab">Leeren</button></div></div>
+<div class="cvb"><h4>Hufeisenmagnet</h4><div class="cv" data-cv="huf"><canvas aria-label="Zeichenfläche Hufeisenmagnet"></canvas></div><div class="row noprint"><button data-undo="huf">↶ Rückgängig</button><button data-clr="huf">Leeren</button></div></div>
+<div class="cvb"><h4>Zylindermagnet (Draufsicht)</h4><div class="cv" data-cv="zyl"><canvas aria-label="Zeichenfläche Zylindermagnet"></canvas></div><div class="row noprint"><button data-undo="zyl">↶ Rückgängig</button><button data-clr="zyl">Leeren</button></div></div>
+</div>
+<h3>a) Wo richten sich die Nadeln besonders stark aus, und wo sammeln sich im 3D-Zylinder die meisten Eisenfeilspäne? Was sagt das über die Stärke des Magnetfelds?</h3>
+<textarea data-k="s1a"></textarea>
+<h3>b) Was zeigt euch der 3D-Zylinder, was die Platte nicht zeigen kann?</h3>
+<textarea data-k="s1b"></textarea>
+<h3>c) Der Magnet im Lautsprecher ist ein Ringmagnet wie euer Zylindermagnet. Wo liegen bei ihm die Pole? Begründet mit eurem Nadelbild.</h3>
+<textarea data-k="s1c"></textarea>
+<details><summary>Hilfe</summary><p>Schaut, an welchen Stellen die Nadeln „gerade auf den Magneten zu“ oder „von ihm weg“ zeigen: Dort liegen die Pole. Beim Zylindermagneten lohnt es sich, ihn einmal umzudrehen und das Bild zu vergleichen.</p><p>Feldlinien zeichnet man außerhalb des Magneten vom Nordpol zum Südpol.</p></details>
+</section>
+
+<section class="st" id="t2" data-t="Station 2">
+<h2>Station 2: Kompassnadeln am Hufeisenmagneten</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
+<div class="task">
+<p><b>Ziel:</b> Ihr bestimmt, in welche Richtung das Magnetfeld an verschiedenen Stellen zeigt.</p>
+<p><b>Material:</b> Hufeisenmagnet, mehrere Kompassnadeln (Magnetnadeln auf Ständer)</p>
+<ol>
+<li>Legt den Hufeisenmagneten wie auf dem Foto hin: Die beiden Pole zeigen nach oben, der Nordpol (rot) liegt in der Skizze oben.</li>
+<li>Stellt die Kompassnadeln an die Positionen A bis H aus der Skizze.</li>
+<li>Übertragt in die Skizze, wohin der <b>Nordpol (rote Spitze)</b> jeder Nadel zeigt: <b>Tippt auf eine Nadel, um sie zu drehen.</b></li>
+<li>Fotografiert euren Aufbau von oben.</li>
+</ol>
+</div>
+<h3>Unsere Beobachtung (Draufsicht)</h3>
+<div class="plate" id="cmp"></div>
+<div class="row noprint"><button id="cmp-r">Alle Nadeln zurücksetzen</button></div>
+<h3>Fotos</h3>
+<div class="photos" data-p="s2"></div>
+<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s2"></label>
+<h3>a) Ergänzt die Regeln.</h3>
+<div class="card lt" id="lt2"></div>
+<div class="row noprint"><button class="pri" id="chk2">Regeln prüfen</button></div>
+<div class="fb" id="fb2" aria-live="polite"></div>
+<h3>b) Ohne Magnet zeigt die rote Spitze einer Kompassnadel nach Norden. Was folgt daraus für den magnetischen Pol, der in der Nähe des geografischen Nordpols der Erde liegt?</h3>
+<textarea data-k="s2b"></textarea>
+<details><summary>Hilfe</summary><p>Erinnert euch: Gleichnamige Pole stoßen sich ab, ungleichnamige Pole ziehen sich an. Der Nordpol der Nadel wird also von welchem Pol angezogen?</p></details>
+</section>
+
+<section class="st" id="t3" data-t="Station 3">
+<h2>Station 3: Magnetisch oder nicht?</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
+<div class="task">
+<p><b>Ziel:</b> Ihr findet heraus, welche Gegenstände von einem Magneten angezogen werden.</p>
+<p><b>Material:</b> Stabmagnet, Münzen (1, 2, 5 und 10 Cent), Eisennagel, Alukugel, Kupferdraht</p>
+<ol>
+<li>Tragt <b>zuerst eure Vermutung</b> in die Tabelle ein.</li>
+<li>Haltet den Magneten an jeden Gegenstand und tragt das Ergebnis ein.</li>
+<li>Testet in der letzten Zeile einen eigenen Gegenstand (z. B. Büroklammer, Schlüssel, Radiergummi).</li>
+</ol>
+</div>
+<div class="tblwrap"><table><thead><tr><th>Gegenstand</th><th>Vermutung: wird angezogen?</th><th>Ergebnis: wird angezogen?</th></tr></thead><tbody id="mt"></tbody></table></div>
+<h3>Fotos (optional)</h3>
+<div class="photos" data-p="s3"></div>
+<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s3"></label>
+<h3>a) Welche Gegenstände haben euch überrascht? Warum?</h3>
+<textarea data-k="s3a"></textarea>
+<h3>b) Formuliert eine Regel: Welche Stoffe werden von Magneten angezogen, welche nicht?</h3>
+<textarea data-k="s3b"></textarea>
+<h3>c) Was bedeutet das für den Bau unseres Lautsprechers? Welche Materialien sollten in der Nähe des Magneten sein, welche lieber nicht?</h3>
+<textarea data-k="s3c"></textarea>
+<details><summary>Hilfe</summary><p>Die Farbe verrät nicht, woraus ein Gegenstand besteht. Manche Münzen sind innen aus einem anderen Metall als außen.</p><p>Stoffe, die von Magneten angezogen werden, nennt man <b>ferromagnetisch</b>. Dazu gehören Eisen, Nickel und Cobalt.</p></details>
+</section>
+
+<section class="st" id="t4" data-t="Station 4">
+<h2>Station 4: Magnetfelder messen mit phyphox</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
+<div class="task">
+<p><b>Ziel:</b> Ihr messt, wie stark verschiedene Magnetfelder sind.</p>
+<p><b>Material:</b> Smartphone oder Tablet mit der App phyphox, Lineal, Magnete eurer Wahl</p>
+<ol>
+<li>Öffnet in phyphox das Experiment <b>„Magnetfeld“</b> und wählt die Ansicht <b>„Einfach“</b>. Wichtig ist der <b>Betrag</b> in µT (Mikrotesla).</li>
+<li>Messt zuerst ohne Magnet: Legt das Gerät flach auf den Tisch und notiert den Betrag. Dreht das Gerät langsam: Was passiert mit x, y, z und mit dem Betrag?</li>
+<li>Sucht den Sensor: Bewegt einen Magneten langsam in etwa 15 cm Abstand um das Gerät herum. Wo wird der Betrag am größten? Von dieser Stelle aus messt ihr die Abstände.</li>
+<li>Wählt selbst Magnete aus und messt den Betrag bei verschiedenen Abständen. Tragt alles in die Tabelle ein.</li>
+</ol>
+</div>
+<div class="safe"><p><b>Achtung:</b> Legt starke Magnete nicht direkt auf das Gerät. Haltet mindestens 2 cm Abstand. Wenn der Wert nicht mehr weiter steigt, ist der Sensor am Ende seines Messbereichs.</p></div>
+<h3>Messwerte</h3>
+<div class="tblwrap"><table><thead><tr><th>Magnet</th><th>Abstand zum Sensor</th><th>Betrag in µT</th></tr></thead><tbody id="mw"></tbody></table></div>
+<div class="row noprint"><button id="mw-add">+ Zeile hinzufügen</button></div>
+<h3>Fotos (optional, z. B. Screenshot von phyphox)</h3>
+<div class="photos" data-p="s4"></div>
+<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s4"></label>
+<h3>a) Ohne Magnet zeigt phyphox trotzdem einen Wert an. Woher kommt dieses Magnetfeld? Was passiert beim Drehen mit den Werten x, y, z und mit dem Betrag?</h3>
+<textarea data-k="s4a"></textarea>
+<h3>b) Wie ändert sich der Betrag, wenn der Abstand zum Magneten größer wird?</h3>
+<textarea data-k="s4b"></textarea>
+<h3>c) Welcher eurer Magnete hat das stärkste Feld? Welcher wäre für unseren Lautsprecher am besten geeignet? Begründet.</h3>
+<textarea data-k="s4c"></textarea>
+<details><summary>Hilfe</summary><p>Die Werte x, y und z geben an, wie stark das Feld in die drei Richtungen des Geräts zeigt. Der Betrag ist die Gesamtstärke des Feldes, unabhängig von der Richtung.</p><p>Die Einheit Tesla (T) lernt ihr in Stunde 4 genauer kennen. 1 µT = 0,000 001 T.</p></details>
+</section>
+
+<section class="st" id="t5" data-t="Ergebnis">
+<h2>Unser Ergebnis</h2><p class="time">ca. 10 Minuten · allein</p>
+<h3>Wie sieht das Feld des Lautsprechermagneten aus? Antworte mit deinen Ergebnissen aus den Stationen in 3–4 Sätzen.</h3>
+<textarea data-k="erg" style="min-height:120px"></textarea>
+
+<div class="card" id="res">
+<h2>Vergleich: elektrisches Feld und Magnetfeld <span class="res">Für Schnelle</span></h2>
+<p>Die Spalte zum elektrischen Feld kennst du schon. Ergänze die Spalte zum Magnetfeld.</p>
+<div class="tblwrap"><table><thead><tr><th style="width:24%"></th><th style="width:34%">Elektrisches Feld</th><th>Magnetfeld</th></tr></thead><tbody id="vg"></tbody></table></div>
+<details><summary>Wortspeicher</summary><p>Magnete · Eisenfeilspäne · Kompassnadel · geschlossen · außen vom Nordpol zum Südpol · immer Nord- und Südpol zusammen · ferromagnetische Stoffe (Eisen, Nickel, Cobalt)</p></details>
+</div>
+
+<h3>Dein Feedback zur Stunde</h3>
+<p>Wie fandest du die Stunde? Klicke einen Daumen an.</p>
+<div class="thumbs" id="thumbs" role="radiogroup" aria-label="Feedback"><button data-th="hoch" role="radio" aria-label="Daumen hoch">👍</button><button data-th="mittel" role="radio" aria-label="Daumen zur Seite">👉</button><button data-th="runter" role="radio" aria-label="Daumen runter">👎</button></div>
+<p class="printonly" id="th-print"></p>
+<h3>Optional: Was findest du gut?</h3>
+<textarea data-k="fbgut"></textarea>
+<h3>Optional: Was könnte noch verbessert werden?</h3>
+<textarea data-k="fbbes"></textarea>
+<div class="card noprint">
+<h2>Abgabe</h2>
+<p>Wenn alles fertig ist: PDF erstellen und in Moodle hochladen.</p>
+<div class="foot"><button class="pri" id="b-pdf">PDF erstellen</button><button id="b-reset">Alles löschen</button></div>
+<details><summary>So erstellst du das PDF</summary>
+<p><b>iPad:</b> „PDF erstellen“ → im Druckfenster oben auf das Teilen-Symbol → „In Dateien sichern“. Danach in Moodle hochladen.</p>
+<p><b>Laptop:</b> „PDF erstellen“ → als Drucker „Als PDF speichern“ bzw. „Microsoft Print to PDF“ wählen → speichern.</p>
+</details>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div>
+</section>
+<div class="ft"><span>Arbeitsblatt: Stationsarbeit Magnetfeld</span><span>Physik TG12</span></div>
+</div>
+<script>
+{
+const KEY='ab-stationen-magnetfeld';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ITEMS=['1-Cent-Münze','2-Cent-Münze','5-Cent-Münze','10-Cent-Münze','Eisennagel','Alukugel','Kupferdraht'];
+const VG=[['Wodurch entsteht das Feld?','durch elektrische Ladungen'],['Womit kann man das Feld sichtbar machen oder nachweisen?','mit Grießkörnern in Öl oder einer Probeladung'],['Wo beginnen und enden die Feldlinien?','Sie beginnen an positiven und enden an negativen Ladungen.'],['Gibt es einzelne „Pole“?','ja: einzelne positive oder negative Ladungen'],['Auf welche Körper wirkt eine Kraft?','auf elektrisch geladene Körper']];
+/* Kompasspositionen: x,y in der Skizze */
+const POS=[['A',130,70],['B',300,55],['C',470,70],['D',95,230],['E',505,230],['F',130,390],['G',300,405],['H',470,390]];
+const LT2=[['Der Nordpol einer Kompassnadel zeigt zum ',['Nordpol','Südpol'],1,' des Magneten.'],['Die Richtung des Magnetfelds ist die Richtung, in die der ',['Nordpol','Südpol'],0,' einer Kompassnadel zeigt.'],['Außerhalb des Magneten verlaufen die Feldlinien vom ',['Nordpol','Südpol'],0,' zum '],['',['Nordpol','Südpol'],1,'.']];
+let S={f:{},photos:{s1:[],s2:[],s3:[],s4:[]},sk:{stab:[],huf:[],zyl:[]},nd:{},mw:4,tab:'t1',done:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.photos=Object.assign({s1:[],s2:[],s3:[],s4:[]},o.photos);S.sk=Object.assign({stab:[],huf:[],zyl:[]},o.sk)}}catch(e){}
+const msg=t=>{$('msg').textContent=t};
+const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg('Speicher voll: Bitte ein Foto löschen oder jetzt das PDF erstellen.')}};
+let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
+window.addEventListener('pagehide',()=>{clearTimeout(tm);flush()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(tm);flush()}});
+/* Tabellen */
+const yn=(k,l)=>`<select data-k="${k}" aria-label="${l}"><option value="">–</option><option>ja</option><option>nein</option></select>`;
+$('mt').innerHTML=ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${yn('mv'+i,'Vermutung '+n)}</td><td>${yn('me'+i,'Ergebnis '+n)}</td></tr>`).join('')+`<tr><td><input type="text" data-k="mown" placeholder="Eigener Gegenstand" aria-label="Eigener Gegenstand"></td><td>${yn('mvx','Vermutung eigener Gegenstand')}</td><td>${yn('mex','Ergebnis eigener Gegenstand')}</td></tr>`;
+function mw(){$('mw').innerHTML=`<tr><td>ohne Magnet</td><td>–</td><td><input type="text" data-k="w0b" inputmode="decimal" aria-label="Betrag ohne Magnet"></td></tr>`+Array.from({length:S.mw},(_,i)=>`<tr><td><input type="text" data-k="w${i+1}m" placeholder="z. B. Stabmagnet" aria-label="Magnet Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}a" placeholder="z. B. 5 cm" aria-label="Abstand Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}b" inputmode="decimal" aria-label="Betrag Zeile ${i+1}"></td></tr>`).join('');fill()}
+$('mw-add').onclick=()=>{S.mw++;mw();save()};
+$('vg').innerHTML=VG.map(([q,e],i)=>`<tr><th scope="row">${q}</th><td>${e}</td><td><textarea data-k="vg${i}" aria-label="Magnetfeld: ${q}"></textarea></td></tr>`).join('');
+$('lt2').innerHTML=LT2.map(([a,o,_,b],i)=>esc(a)+`<select data-k="r${i}" aria-label="Lücke ${i+1}"><option value="">…</option>${o.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select>`+esc(b)).join(' ').replace(/ (<select data-k="r3")/,'$1');
+function fill(){document.querySelectorAll('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!==undefined)el.value=S.f[el.dataset.k]})}
+const upd=e=>{const k=e.target.dataset?.k;if(k){S.f[k]=e.target.value;e.target.classList.remove('ok','no');doneCheck();save()}};
+document.addEventListener('input',upd);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')upd(e)});
+$('chk2').onclick=()=>{let ok=0;LT2.forEach((l,i)=>{const s=document.querySelector(`[data-k="r${i}"]`),r=s.value===String(l[2]);s.classList.toggle('ok',r);s.classList.toggle('no',!!s.value&&!r);if(r)ok++});const fb=$('fb2');fb.className='fb '+(ok===LT2.length?'ok':'no');fb.textContent=ok===LT2.length?'Alle Regeln richtig!':`${ok} von ${LT2.length} richtig. Die Hilfe unten kann euch helfen.`};
+/* Reiter */
+const secs=[...document.querySelectorAll('.st')];
+function tabs(){$('tabs').innerHTML=secs.map(s=>`<button role="tab" data-tab="${s.id}" aria-selected="${s.id===S.tab}" class="${S.done[s.id]?'done':''}">${esc(s.dataset.t)} </button>`).join('');secs.forEach(s=>s.classList.toggle('on',s.id===S.tab))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;tabs();save();window.scrollTo({top:$('tabs').offsetTop-4})});
+function doneCheck(){const f=S.f;S.done={t1:!!(S.photos.s1.length&&f.s1a&&f.s1b&&f.s1c),t2:Object.keys(S.nd).length===POS.length&&!!f.s2b,t3:ITEMS.every((n,i)=>f['me'+i])&&!!f.s3b&&!!f.s3c,t4:!!(f.w0b&&f.w1b&&f.s4a&&f.s4b&&f.s4c),t5:!!f.erg&&!!f.daumen};tabs()}
+/* Skizzen */
+const R='#c62828',G='#2e7d32';
+function grid(g,W,H){g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#eef0f4';g.lineWidth=1;const s=W/16;for(let x=s;x<W;x+=s){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=s;y<H;y+=s){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+function lbl(g,t,x,y,s){g.fillStyle='#fff';g.font=`bold ${s}px Calibri,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function magnet(k,g,W,H){const u=W/100;
+ if(k==='stab'){g.fillStyle=R;g.fillRect(32*u,H/2-5*u,18*u,10*u);g.fillStyle=G;g.fillRect(50*u,H/2-5*u,18*u,10*u);lbl(g,'N',41*u,H/2,6*u);lbl(g,'S',59*u,H/2,6*u)}
+ if(k==='huf'){g.fillStyle='#8a8f96';g.fillRect(30*u,H/2-14*u,8*u,28*u);g.fillStyle=R;g.fillRect(30*u,H/2-14*u,36*u,8*u);g.fillStyle=G;g.fillRect(30*u,H/2+6*u,36*u,8*u);lbl(g,'N',61*u,H/2-10*u,5.5*u);lbl(g,'S',61*u,H/2+10*u,5.5*u)}
+ if(k==='zyl'){g.fillStyle='#2b2d31';g.beginPath();g.arc(W/2,H/2,13*u,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(W/2,H/2,3*u,0,7);g.fill()}}
+function strokes(k,g,W,H,lw,cur){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0b0d12';g.lineWidth=lw;for(const st of S.sk[k].concat(cur?[cur]:[])){g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(st.length===1)g.lineTo(st[0][0]*W+.5,st[0][1]*H);g.stroke()}}
+function render(k,g,W,H,lw,cur){grid(g,W,H);magnet(k,g,W,H);strokes(k,g,W,H,lw,cur)}
+const boxes=[...document.querySelectorAll('.cv')];
+boxes.forEach(box=>{const k=box.dataset.cv,cv=box.querySelector('canvas');let cur=null;
+ const draw=()=>{const r=box.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d)||1;cv.height=Math.round(r.height*d)||1;render(k,cv.getContext('2d'),cv.width,cv.height,3*cv.width/640,cur)};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];draw()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));draw()});
+ const end=()=>{if(!cur)return;S.sk[k].push(cur);cur=null;draw();doneCheck();save()};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ document.querySelector(`[data-undo="${k}"]`).onclick=()=>{S.sk[k].pop();draw();save()};
+ document.querySelector(`[data-clr="${k}"]`).onclick=()=>{if(S.sk[k].length&&confirm('Zeichnung wirklich leeren?')){S.sk[k]=[];draw();save()}};
+ new ResizeObserver(draw).observe(box)});
+/* Kompassnadeln */
+function cmp(){const n=POS.map(([L,x,y])=>{const a=S.nd[L];const nd=a===undefined?`<text x="0" y="7" text-anchor="middle" font-size="22" font-weight="700" fill="#888">?</text>`:`<g transform="rotate(${a*45})"><polygon points="0,-5 30,0 0,5" fill="${R}"/><polygon points="0,-5 -30,0 0,5" fill="#fff" stroke="#555" stroke-width="1.2"/><circle r="3.5" fill="#555"/></g>`;
+ return `<g class="cp" transform="translate(${x},${y})" data-nd="${L}" role="button" tabindex="0" aria-label="Kompassnadel ${L} drehen"><circle r="38" fill="#f7f4ec" stroke="#9a8f74" stroke-width="2"/>${nd}<text x="${x<300?-46:x>300?46:0}" y="${x===300?(y<230?-44:54):-30}" text-anchor="middle" font-size="18" font-weight="700" fill="#111">${L}</text></g>`}).join('');
+ $('cmp').innerHTML=`<svg viewBox="0 0 600 460" role="img" aria-label="Draufsicht Hufeisenmagnet mit Kompassnadeln A bis H"><rect x="255" y="120" width="90" height="220" fill="#8a8f96"/><rect x="262" y="140" width="76" height="90" fill="${R}"/><rect x="262" y="230" width="76" height="90" fill="${G}"/><rect x="250" y="108" width="100" height="40" fill="#b9bdc2" stroke="#555"/><rect x="250" y="312" width="100" height="40" fill="#b9bdc2" stroke="#555"/><text x="300" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="${R}">N</text><text x="300" y="339" text-anchor="middle" font-size="22" font-weight="700" fill="${G}">S</text>${n}</svg>`}
+const turn=L=>{S.nd[L]=((S.nd[L]??-1)+1)%8;cmp();doneCheck();save()};
+$('cmp').addEventListener('click',e=>{const g=e.target.closest('[data-nd]');if(g)turn(g.dataset.nd)});
+$('cmp').addEventListener('keydown',e=>{const g=e.target.closest('[data-nd]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(g.dataset.nd)}});
+$('cmp-r').onclick=()=>{if(confirm('Alle Nadeln zurücksetzen?')){S.nd={};cmp();doneCheck();save()}};
+/* Fotos */
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1000,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function photos(){document.querySelectorAll('.photos').forEach(d=>{const k=d.dataset.p;d.innerHTML=S.photos[k].map((p,i)=>`<div class="ph"><img src="${p.src}" alt="${esc(p.cap||'Foto')}"><input type="text" data-cap="${k}|${i}" value="${esc(p.cap||'')}" placeholder="Was zeigt das Foto?" aria-label="Bildunterschrift"><button class="x" data-del="${k}|${i}">Foto löschen</button></div>`).join('')})}
+document.addEventListener('change',async e=>{const k=e.target.dataset?.pa;if(!k||!e.target.files?.length)return;msg('Foto wird eingefügt …');try{for(const f of e.target.files)S.photos[k].push({src:await shrink(f),cap:''});photos();doneCheck();save();msg('Foto gespeichert.')}catch(err){msg('Das Foto konnte nicht gelesen werden.')}e.target.value=''});
+document.addEventListener('input',e=>{const c=e.target.dataset?.cap;if(c){const[k,i]=c.split('|');S.photos[k][+i].cap=e.target.value;save()}});
+document.addEventListener('click',e=>{const d=e.target.dataset?.del;if(d){const[k,i]=d.split('|');if(confirm('Foto löschen?')){S.photos[k].splice(+i,1);photos();doneCheck();save()}}});
+$('b-reset').onclick=()=>{if(confirm('Wirklich alle Eingaben löschen?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+/* PDF */
+let prepped=false;
+function prep(){if(prepped)return;prepped=true;
+ boxes.forEach(box=>{const k=box.dataset.cv,c=document.createElement('canvas');c.width=800;c.height=600;render(k,c.getContext('2d'),800,600,4);const im=document.createElement('img');im.src=c.toDataURL('image/png');im.className='printonly pp';im.style.cssText='width:100%;border:1px solid #999';box.after(im)});
+ document.querySelectorAll('textarea').forEach(ta=>{const d=document.createElement('div');d.className='printonly pp';d.style.cssText='white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:6px 8px;min-height:2.2em';d.textContent=ta.value;ta.after(d);ta.classList.add('noprint')});
+ document.querySelectorAll('select').forEach(s=>{const d=document.createElement(s.closest('.lt')?'span':'div');d.className='printonly pp';if(d.tagName==='SPAN')d.style.cssText='display:inline;font-weight:700;text-decoration:underline';d.textContent=s.value?s.options[s.selectedIndex].text:'___';s.after(d);s.classList.add('noprint')});
+ const r=$('res');if(!S.f.vg0&&!S.f.vg1&&!S.f.vg2&&!S.f.vg3&&!S.f.vg4)r.classList.add('noprint')}
+function unprep(){if(!prepped)return;prepped=false;document.querySelectorAll('.pp').forEach(e=>e.remove());document.querySelectorAll('textarea.noprint,select.noprint').forEach(t=>t.classList.remove('noprint'));$('res').classList.remove('noprint')}
+window.addEventListener('beforeprint',prep);window.addEventListener('afterprint',unprep);
+document.addEventListener('pointerdown',e=>{if(prepped&&!e.target.closest('#b-pdf'))unprep()},true);
+$('b-pdf').onclick=()=>{unprep();prep();msg('Druckfenster wird geöffnet …');window.print()};
+function th(){document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.th===S.f.daumen)));const t={hoch:'👍 Daumen hoch',mittel:'👉 Daumen zur Seite',runter:'👎 Daumen runter'}[S.f.daumen];$('th-print').textContent='Mein Feedback: '+(t||'–')}
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;S.f.daumen=b.dataset.th;th();doneCheck();save()});
+mw();fill();cmp();th();photos();doneCheck();tabs();
+}
+</script>
+</body>
+</html>
