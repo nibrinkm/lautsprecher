@@ -37,6 +37,7 @@ button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:
 button.pri{background:var(--inf);border-color:var(--inf);color:#fff}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
 .tabs button{flex:1 1 130px}
+.row [data-pen][aria-checked=true]{background:var(--ink);color:#fff}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs .done::after{content:"✓";color:var(--ok);font-weight:800}
 .st{display:none}.st.on{display:block}
@@ -71,6 +72,8 @@ td input[type=text],td select{border-width:1px;padding:6px 8px}
 .plate{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:560px}
 .plate svg{display:block;width:100%;height:auto}
 .plate .cp{cursor:pointer}
+.cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cmp2 h3{margin-top:10px}
 .fb{font-weight:600;min-height:24px;margin-top:6px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .lt{line-height:2.4}
@@ -93,6 +96,7 @@ td input[type=text],td select{border-width:1px;padding:6px 8px}
  .st.empty{display:none!important}
  .card{background:#fff;border:1px solid #bbb}
  .printonly{display:block}
+ details.keep{display:block!important;border:0;padding:0}
  .ph,.plate,.pic,tr{break-inside:avoid}
 }
 </style>
@@ -116,49 +120,57 @@ td input[type=text],td select{border-width:1px;padding:6px 8px}
 <section class="st" id="t1" data-t="Station 1">
 <h2>Station 1: Feldlinienbilder</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
 <div class="task">
-<p><b>Ziel:</b> Ihr macht das Magnetfeld verschiedener Magnete sichtbar.</p>
+<p><b>Ziel:</b> Ihr stellt Vermutungen zum Magnetfeld verschiedener Magnete auf und überprüft sie mit der Magnetnadel-Platte.</p>
 <p><b>Material:</b> Magnetnadel-Platte, Stabmagnet, Hufeisenmagnet, Zylindermagnet (Ringmagnet), 3D-Zylinder mit Eisenfeilspänen</p>
 <ol>
-<li>Legt nacheinander den <b>Stabmagneten</b>, den <b>Hufeisenmagneten</b> und den <b>Zylindermagneten</b> unter bzw. auf die Magnetnadel-Platte. Klopft leicht auf die Platte, damit sich die Nadeln ausrichten.</li>
-<li>Fotografiert jedes Nadelbild von oben.</li>
-<li>Zeichnet zu jedem Magneten die <b>Feldlinien</b>: Linien, die den Nadeln folgen, mit Pfeilen in Richtung des Nordpols der Nadeln.</li>
+<li><b>Vermutung:</b> Zeichnet mit dem <b>schwarzen Stift</b> unten ein, wie die Feldlinien eurer Meinung nach beim Stab-, Hufeisen- und Zylindermagneten verlaufen. Feldlinien sind Linien mit Pfeilen in Richtung des Nordpols einer Kompassnadel.</li>
+<li><b>Überprüfung:</b> Legt die Magnete nacheinander auf die Magnetnadel-Platte. Klopft leicht auf die Platte, damit sich die Nadeln ausrichten. Fotografiert jedes Nadelbild von oben.</li>
+<li><b>Verbesserung:</b> Vergleicht mit eurer Vermutung und verbessert eure Zeichnung mit dem <b>blauen Stift</b>.</li>
+<li>Legt den Stabmagneten <b>unter</b> die Platte und beobachtet die Nadeln direkt über dem Magneten.</li>
 <li>Steckt den Stabmagneten in den <b>3D-Zylinder</b> und betrachtet die Eisenfeilspäne von allen Seiten.</li>
 </ol>
 </div>
-<h3>Fotos</h3>
-<div class="photos" data-p="s1"></div>
-<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s1"></label>
 <h3>Feldlinien zeichnen</h3>
-<p class="note noprint">Mit Finger, Stift oder Maus zeichnen.</p>
+<div class="row noprint" role="radiogroup" aria-label="Stift wählen"><span class="note">Stift:</span><button data-pen="v" role="radio">✏️ Vermutung (schwarz)</button><button data-pen="k" role="radio">✏️ Verbesserung (blau)</button><span class="note">Mit Finger, Stift oder Maus zeichnen.</span></div>
+<p class="printonly note">Schwarz: Vermutung · Blau: Verbesserung nach der Überprüfung</p>
 <div class="cvs">
 <div class="cvb"><h4>Stabmagnet</h4><div class="cv" data-cv="stab"><canvas aria-label="Zeichenfläche Stabmagnet"></canvas></div><div class="row noprint"><button data-undo="stab">↶ Rückgängig</button><button data-clr="stab">Leeren</button></div></div>
 <div class="cvb"><h4>Hufeisenmagnet</h4><div class="cv" data-cv="huf"><canvas aria-label="Zeichenfläche Hufeisenmagnet"></canvas></div><div class="row noprint"><button data-undo="huf">↶ Rückgängig</button><button data-clr="huf">Leeren</button></div></div>
 <div class="cvb"><h4>Zylindermagnet (Draufsicht)</h4><div class="cv" data-cv="zyl"><canvas aria-label="Zeichenfläche Zylindermagnet"></canvas></div><div class="row noprint"><button data-undo="zyl">↶ Rückgängig</button><button data-clr="zyl">Leeren</button></div></div>
 </div>
+<h3>Fotos</h3>
+<div class="photos" data-p="s1"></div>
+<label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s1"></label>
 <h3>a) Wo richten sich die Nadeln besonders stark aus, und wo sammeln sich im 3D-Zylinder die meisten Eisenfeilspäne? Was sagt das über die Stärke des Magnetfelds?</h3>
 <textarea data-k="s1a"></textarea>
 <h3>b) Was zeigt euch der 3D-Zylinder, was die Platte nicht zeigen kann?</h3>
 <textarea data-k="s1b"></textarea>
-<h3>c) Der Magnet im Lautsprecher ist ein Ringmagnet wie euer Zylindermagnet. Wo liegen bei ihm die Pole? Begründet mit eurem Nadelbild.</h3>
+<h3>c) Beschreibt die Ausrichtung der Feldlinien außerhalb des Magneten (auch direkt über dem Stabmagneten) und innerhalb des Magneten.</h3>
+<textarea data-k="s1d"></textarea>
+<h3>d) Der Magnet im Lautsprecher ist ein Ringmagnet wie euer Zylindermagnet. Wo liegen bei ihm die Pole? Begründet mit eurem Nadelbild.</h3>
 <textarea data-k="s1c"></textarea>
-<details><summary>Hilfe</summary><p>Schaut, an welchen Stellen die Nadeln „gerade auf den Magneten zu“ oder „von ihm weg“ zeigen: Dort liegen die Pole. Beim Zylindermagneten lohnt es sich, ihn einmal umzudrehen und das Bild zu vergleichen.</p><p>Feldlinien zeichnet man außerhalb des Magneten vom Nordpol zum Südpol.</p></details>
+<details><summary>Hilfe</summary><p>Magnetische Feldlinien sind <b>geschlossene Linien</b>: Sie haben keinen Anfang und kein Ende. Außerhalb des Magneten verlaufen sie vom Nordpol zum Südpol und setzen sich im Inneren des Magneten fort.</p><p>Das Innere des Magneten könnt ihr mit den Nadeln nicht sehen. Überlegt: Wie muss eine Feldlinie im Inneren weiterlaufen, damit sie geschlossen ist?</p><p>Pole erkennt ihr daran, dass die Nadeln „gerade auf den Magneten zu“ oder „von ihm weg“ zeigen. Beim Zylindermagneten lohnt es sich, ihn einmal umzudrehen und das Bild zu vergleichen.</p></details>
 </section>
 
 <section class="st" id="t2" data-t="Station 2">
-<h2>Station 2: Kompassnadeln am Hufeisenmagneten</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
+<h2>Station 2: Kompassnadeln und das Erdmagnetfeld</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
 <div class="task">
-<p><b>Ziel:</b> Ihr bestimmt, in welche Richtung das Magnetfeld an verschiedenen Stellen zeigt.</p>
-<p><b>Material:</b> Hufeisenmagnet, mehrere Kompassnadeln (Magnetnadeln auf Ständer)</p>
+<p><b>Ziel:</b> Ihr bestimmt, in welche Richtung das Magnetfeld zeigt, und vergleicht das Feld eines Magneten mit dem Magnetfeld der Erde.</p>
+<p><b>Material:</b> Hufeisenmagnet, mehrere Kompassnadeln (Magnetnadeln auf Ständer), Lineal</p>
+<p style="margin:0"><b>Teil A: Feldrichtung am Hufeisenmagneten</b></p>
 <ol>
-<li>Legt den Hufeisenmagneten wie auf dem Foto hin: Die beiden Pole zeigen nach oben, der Nordpol (rot) liegt in der Skizze oben.</li>
-<li>Stellt die Kompassnadeln an die Positionen A bis H aus der Skizze.</li>
-<li>Übertragt in die Skizze, wohin der <b>Nordpol (rote Spitze)</b> jeder Nadel zeigt: <b>Tippt auf eine Nadel, um sie zu drehen.</b></li>
-<li>Fotografiert euren Aufbau von oben.</li>
+<li>Der Aufbau ist mit einem <b>Karton abgedeckt</b>. Hebt ihn noch nicht an. Darunter steht ein Hufeisenmagnet, die Pole zeigen nach oben, der Nordpol (rot) liegt in der Skizze oben. Um ihn herum stehen Kompassnadeln an den Positionen A bis H.</li>
+<li><b>Vermutung:</b> Stellt in Skizze 1 ein, wohin der <b>Nordpol (rote Spitze)</b> jeder Nadel eurer Meinung nach zeigt. <b>Tippt auf eine Nadel, um sie zu drehen.</b></li>
+<li><b>Überprüfung:</b> Hebt den Karton ab und vergleicht. Stellt in Skizze 2 die tatsächliche Ausrichtung ein.</li>
+<li>Fotografiert den Aufbau von oben.</li>
 </ol>
 </div>
-<h3>Unsere Beobachtung (Draufsicht)</h3>
-<div class="plate" id="cmp"></div>
-<div class="row noprint"><button id="cmp-r">Alle Nadeln zurücksetzen</button></div>
+<div class="cmp2">
+<div><h3>Skizze 1: Unsere Vermutung</h3><div class="plate" id="cmp"></div><div class="row noprint"><button id="cmp-r">Zurücksetzen</button></div></div>
+<div><h3>Skizze 2: Unsere Beobachtung</h3><div class="plate" id="cmpb"></div><div class="row noprint"><button id="cmpb-c">Vermutung übernehmen</button><button id="cmpb-r">Zurücksetzen</button></div></div>
+</div>
+<h3>An welchen Stellen lag eure Vermutung falsch? Was habt ihr dazugelernt?</h3>
+<textarea data-k="s2v"></textarea>
 <h3>Fotos</h3>
 <div class="photos" data-p="s2"></div>
 <label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s2"></label>
@@ -166,9 +178,26 @@ td input[type=text],td select{border-width:1px;padding:6px 8px}
 <div class="card lt" id="lt2"></div>
 <div class="row noprint"><button class="pri" id="chk2">Regeln prüfen</button></div>
 <div class="fb" id="fb2" aria-live="polite"></div>
-<h3>b) Ohne Magnet zeigt die rote Spitze einer Kompassnadel nach Norden. Was folgt daraus für den magnetischen Pol, der in der Nähe des geografischen Nordpols der Erde liegt?</h3>
+<div class="task" style="margin-top:22px">
+<p style="margin:0 0 6px"><b>Teil B: Wie weit reicht das Feld des Magneten?</b></p>
+<ol>
+<li>Entfernt den Hufeisenmagneten. Stellt eine einzelne Kompassnadel weit weg von allen Magneten auf. Sie zeigt jetzt nur noch im <b>Magnetfeld der Erde</b> nach Norden.</li>
+<li>Legt das Lineal so neben die Nadel, dass es <b>quer zur Nadel</b> (nach Osten oder Westen) zeigt.</li>
+<li>Schiebt den Hufeisenmagneten am Lineal langsam aus 40 cm Entfernung auf die Nadel zu. Notiert den Abstand, bei dem sich die Nadel <b>deutlich</b> zu drehen beginnt.</li>
+</ol>
+</div>
+<div class="row"><label for="s2r" style="margin:0">Die Nadel dreht sich ab einem Abstand von</label><input type="text" id="s2r" data-k="s2r" inputmode="decimal" style="width:110px"><span>cm.</span></div>
+<h3>b) Bei diesem Abstand ist das Feld des Magneten etwa so stark wie das Magnetfeld der Erde. Was bedeutet das für die Stärke des Erdmagnetfelds im Vergleich zum Feld eures Magneten?</h3>
+<textarea data-k="s2c"></textarea>
+<div class="task" style="margin-top:22px">
+<p style="margin:0 0 6px"><b>Teil C: Die Erde als Magnet</b></p>
+<p style="margin:0">Ohne Magnet zeigt die rote Spitze (Nordpol) jeder Kompassnadel nach Norden. Die Erde verhält sich also wie ein riesiger Magnet.</p>
+</div>
+<h3>c) Welcher magnetische Pol liegt in der Nähe des geografischen Nordpols der Erde? Begründet.</h3>
 <textarea data-k="s2b"></textarea>
-<details><summary>Hilfe</summary><p>Erinnert euch: Gleichnamige Pole stoßen sich ab, ungleichnamige Pole ziehen sich an. Der Nordpol der Nadel wird also von welchem Pol angezogen?</p></details>
+<h3>d) Zeichnet in die Skizze die magnetischen Pole der Erde (N und S) und einige Feldlinien mit Pfeilen ein.</h3>
+<div class="cvs" style="grid-template-columns:minmax(0,1fr);max-width:520px"><div class="cvb"><div class="cv" data-cv="erde"><canvas aria-label="Zeichenfläche Erdmagnetfeld"></canvas></div><div class="row noprint"><button data-undo="erde">↶ Rückgängig</button><button data-clr="erde">Leeren</button></div></div></div>
+<details><summary>Hilfe</summary><p>Erinnert euch: Gleichnamige Pole stoßen sich ab, ungleichnamige Pole ziehen sich an. Der Nordpol der Nadel wird also von welchem Pol angezogen?</p><p>Das Feld der Erde sieht ähnlich aus wie das Feld eures Stabmagneten aus Station 1. Außerhalb verlaufen die Feldlinien vom magnetischen Nordpol zum magnetischen Südpol.</p><p>Achtung: Geografische und magnetische Pole liegen nicht genau am gleichen Ort. Die magnetische Achse der Erde steht etwas schräg zur Drehachse. Mehr dazu bei <a href="https://www.leifiphysik.de/elektrizitaetslehre/permanentmagnetismus/grundwissen/magnetfeld-und-feldlinien" target="_blank" rel="noopener">LEIFIphysik: Magnetfeld und Feldlinien</a>.</p></details>
 </section>
 
 <section class="st" id="t3" data-t="Station 3">
@@ -198,33 +227,67 @@ td input[type=text],td select{border-width:1px;padding:6px 8px}
 <section class="st" id="t4" data-t="Station 4">
 <h2>Station 4: Magnetfelder messen mit phyphox</h2><p class="time">ca. 15 Minuten · in der Gruppe</p>
 <div class="task">
-<p><b>Ziel:</b> Ihr messt, wie stark verschiedene Magnetfelder sind.</p>
+<p><b>Ziel:</b> Ihr messt das Magnetfeld der Erde und untersucht, wie stark das Feld eines Magneten mit dem Abstand abnimmt.</p>
 <p><b>Material:</b> Smartphone oder Tablet mit der App phyphox, Lineal, Magnete eurer Wahl</p>
-<ol>
-<li>Öffnet in phyphox das Experiment <b>„Magnetfeld“</b> und wählt die Ansicht <b>„Einfach“</b>. Wichtig ist der <b>Betrag</b> in µT (Mikrotesla).</li>
-<li>Messt zuerst ohne Magnet: Legt das Gerät flach auf den Tisch und notiert den Betrag. Dreht das Gerät langsam: Was passiert mit x, y, z und mit dem Betrag?</li>
-<li>Sucht den Sensor: Bewegt einen Magneten langsam in etwa 15 cm Abstand um das Gerät herum. Wo wird der Betrag am größten? Von dieser Stelle aus messt ihr die Abstände.</li>
-<li>Wählt selbst Magnete aus und messt den Betrag bei verschiedenen Abständen. Tragt alles in die Tabelle ein.</li>
-</ol>
+<p style="margin:0">Öffnet in phyphox das Experiment <b>„Magnetfeld“</b> und wählt die Ansicht <b>„Einfach“</b>. Angezeigt werden die Werte x, y, z und der Betrag in µT (Mikrotesla).</p>
 </div>
 <div class="safe"><p><b>Achtung:</b> Legt starke Magnete nicht direkt auf das Gerät. Haltet mindestens 2 cm Abstand. Wenn der Wert nicht mehr weiter steigt, ist der Sensor am Ende seines Messbereichs.</p></div>
-<h3>Messwerte</h3>
-<div class="tblwrap"><table><thead><tr><th>Magnet</th><th>Abstand zum Sensor</th><th>Betrag in µT</th></tr></thead><tbody id="mw"></tbody></table></div>
+
+<div class="task" style="margin-top:18px">
+<p style="margin:0 0 6px"><b>Teil A: Das Magnetfeld der Erde</b></p>
+<ol>
+<li>Legt alle Magnete weit weg. Legt das Gerät flach mit dem Display nach oben auf den Tisch. Notiert x, y, z und den Betrag.</li>
+<li><b>Norden finden:</b> Dreht das Gerät langsam flach auf dem Tisch, bis <b>y am größten</b> und <b>x ungefähr 0</b> ist. Jetzt zeigt die Oberkante des Geräts in die Richtung des Erdmagnetfelds. Vergleicht mit der Himmelsrichtung im Raum (z. B. Kompass-App oder Karte).</li>
+<li><b>Rundgang:</b> Bewegt euch mit dem Gerät langsam durch den Raum und auf den Flur. Haltet es dabei flach. Notiert Orte, an denen der Betrag deutlich anders ist als an eurem Platz.</li>
+</ol>
+</div>
+<div class="tblwrap"><table><thead><tr><th>x in µT</th><th>y in µT</th><th>z in µT</th><th>Betrag in µT</th></tr></thead><tbody><tr><td><input type="text" data-k="e_x" inputmode="decimal" aria-label="x in µT"></td><td><input type="text" data-k="e_y" inputmode="decimal" aria-label="y in µT"></td><td><input type="text" data-k="e_z" inputmode="decimal" aria-label="z in µT"></td><td><input type="text" data-k="e_b" inputmode="decimal" aria-label="Betrag in µT"></td></tr></tbody></table></div>
+<h3>a) Das Erdmagnetfeld zeigt bei uns nach Norden und schräg in den Boden (z ist negativ). Außerhalb eines Magneten verlaufen die Feldlinien immer vom Nordpol zum Südpol. Welcher magnetische Pol der Erde liegt also im Norden? Begründet.</h3>
+<textarea data-k="s4n"></textarea>
+<h3>Rundgang: Orte mit auffälligen Messwerten</h3>
+<div class="tblwrap"><table><thead><tr><th>Ort</th><th>Betrag in µT</th></tr></thead><tbody id="og"></tbody></table></div>
+<div class="row noprint"><button id="og-add" type="button">+ Ort hinzufügen</button></div>
+<h3>b) Wo war der Betrag deutlich anders? Woran könnte das liegen?</h3>
+<textarea data-k="s4a"></textarea>
+
+<div class="task" style="margin-top:22px">
+<p style="margin:0 0 6px"><b>Teil B: Messreihe – Wie schnell wird das Feld schwächer?</b></p>
+<ol>
+<li>Sucht den Sensor: Bewegt einen Magneten langsam in etwa 15 cm Abstand um das Gerät herum. Wo wird der Betrag am größten? Von dieser Stelle aus messt ihr die Abstände.</li>
+<li>Wählt einen Magneten aus und messt den Betrag bei allen Abständen in der Tabelle. Das Diagramm zeichnet sich automatisch.</li>
+</ol>
+</div>
+<div class="row"><label for="r_m" style="margin:0">Unser Magnet:</label><input type="text" id="r_m" data-k="r_m" placeholder="z. B. Hufeisenmagnet" style="max-width:320px"></div>
+<div class="tblwrap" style="margin-top:8px"><table id="rt"></table></div>
+<div class="plate" id="plot" style="max-width:640px;margin-top:10px"></div>
+<p class="note">Die gestrichelte Linie zeigt euer Erdmagnetfeld aus Teil A.</p>
+<h3>c) Beschreibt, wie sich der Betrag mit zunehmendem Abstand ändert.</h3>
+<textarea data-k="s4b"></textarea>
+<h3>d) Ab welchem Abstand ist das Feld eures Magneten schwächer als das Erdmagnetfeld? Vergleicht mit eurem Ergebnis aus Station 2, Teil B.</h3>
+<textarea data-k="s4d"></textarea>
+
+<div class="task" style="margin-top:22px">
+<p style="margin:0 0 6px"><b>Teil C: Weitere Magnete vergleichen</b> <span class="res">Falls Zeit bleibt</span></p>
+<p style="margin:0">Messt weitere Magnete beim <b>gleichen Abstand</b> (z. B. 5 cm).</p>
+</div>
+<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>Magnet</th><th>Abstand zum Sensor</th><th>Betrag in µT</th></tr></thead><tbody id="mw"></tbody></table></div>
 <div class="row noprint"><button id="mw-add">+ Zeile hinzufügen</button></div>
 <h3>Fotos (optional, z. B. Screenshot von phyphox)</h3>
 <div class="photos" data-p="s4"></div>
 <label class="btn add">📷 Foto hinzufügen<input type="file" accept="image/*" data-pa="s4"></label>
-<h3>a) Ohne Magnet zeigt phyphox trotzdem einen Wert an. Woher kommt dieses Magnetfeld? Was passiert beim Drehen mit den Werten x, y, z und mit dem Betrag?</h3>
-<textarea data-k="s4a"></textarea>
-<h3>b) Wie ändert sich der Betrag, wenn der Abstand zum Magneten größer wird?</h3>
-<textarea data-k="s4b"></textarea>
-<h3>c) Welcher eurer Magnete hat das stärkste Feld? Welcher wäre für unseren Lautsprecher am besten geeignet? Begründet.</h3>
+<h3>e) Welcher eurer Magnete hat das stärkste Feld? Welcher wäre für unseren Lautsprecher am besten geeignet? Begründet.</h3>
 <textarea data-k="s4c"></textarea>
-<details><summary>Hilfe</summary><p>Die Werte x, y und z geben an, wie stark das Feld in die drei Richtungen des Geräts zeigt. Der Betrag ist die Gesamtstärke des Feldes, unabhängig von der Richtung.</p><p>Die Einheit Tesla (T) lernt ihr in Stunde 4 genauer kennen. 1 µT = 0,000 001 T.</p></details>
+<details><summary>Hilfe</summary><p>Die Werte x, y und z geben an, wie stark das Feld in die drei Richtungen des Geräts zeigt. Der Betrag ist die Gesamtstärke des Feldes, unabhängig von der Richtung.</p><p>Ganz nah am Magneten kann der Wert stehen bleiben: Dann ist der Messbereich des Sensors erreicht. Notiert dann „über …“.</p><p>Zeigt z einen negativen Wert, zeigt das Feld nach unten, also in den Boden. Erinnert euch an Station 3: Was steht in der Nähe der auffälligen Orte (Heizkörper, Stahltische, Türrahmen, Lautsprecher)?</p><p>Die Einheit Tesla (T) lernt ihr in Stunde 4 genauer kennen. 1 µT = 0,000 001 T.</p></details>
 </section>
 
-<section class="st" id="t5" data-t="Ergebnis">
-<h2>Unser Ergebnis</h2><p class="time">ca. 10 Minuten · allein</p>
+<section class="st" id="t5" data-t="Sicherung">
+<h2>Sicherung</h2><p class="time">gemeinsam nach der Stationsarbeit</p>
+<h3>Regeln für magnetische Feldlinien</h3>
+<p class="note">Wir besprechen die Regeln gemeinsam. Ergänze sie und prüfe deine Eingaben.</p>
+<div class="card lt" id="lt5"></div>
+<div class="row noprint"><button class="pri" id="chk5">Regeln prüfen</button></div>
+<div class="fb" id="fb5" aria-live="polite"></div>
+<h2 style="margin-top:24px">Unser Ergebnis</h2><p class="time">ca. 10 Minuten · allein</p>
 <h3>Wie sieht das Feld des Lautsprechermagneten aus? Antworte mit deinen Ergebnissen aus den Stationen in 3–4 Sätzen.</h3>
 <textarea data-k="erg" style="min-height:120px"></textarea>
 
@@ -266,8 +329,8 @@ const VG=[['Womit kann man das Feld sichtbar machen oder nachweisen?','mit Grie�
 /* Kompasspositionen: x,y in der Skizze */
 const POS=[['A',130,70],['B',300,55],['C',470,70],['D',95,230],['E',505,230],['F',130,390],['G',300,405],['H',470,390]];
 const LT2=[['Der Nordpol einer Kompassnadel zeigt zum ',['Nordpol','Südpol'],1,' des Magneten.'],['Die Richtung des Magnetfelds ist die Richtung, in die der ',['Nordpol','Südpol'],0,' einer Kompassnadel zeigt.'],['Außerhalb des Magneten verlaufen die Feldlinien vom ',['Nordpol','Südpol'],0,' zum '],['',['Nordpol','Südpol'],1,'.']];
-let S={f:{},photos:{s1:[],s2:[],s3:[],s4:[]},sk:{stab:[],huf:[],zyl:[]},nd:{},mw:4,tab:'t1',done:{}};
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.photos=Object.assign({s1:[],s2:[],s3:[],s4:[]},o.photos);S.sk=Object.assign({stab:[],huf:[],zyl:[]},o.sk)}}catch(e){}
+let S={f:{},photos:{s1:[],s2:[],s3:[],s4:[]},sk:{stab:[],huf:[],zyl:[],erde:[]},skc:{},pen:'v',nd:{},ndb:{},og:4,mw:4,tab:'t1',done:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.photos=Object.assign({s1:[],s2:[],s3:[],s4:[]},o.photos);S.sk=Object.assign({stab:[],huf:[],zyl:[],erde:[]},o.sk);S.skc=o.skc||{};S.ndb=o.ndb||{}}}catch(e){}
 const msg=t=>{$('msg').textContent=t};
 const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg('Speicher voll: Bitte ein Foto löschen oder jetzt das PDF erstellen.')}};
 let tm=null;const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
@@ -275,7 +338,13 @@ window.addEventListener('pagehide',()=>{clearTimeout(tm);flush()});document.addE
 /* Tabellen */
 const yn=(k,l)=>`<select data-k="${k}" aria-label="${l}"><option value="">–</option><option>ja</option><option>nein</option></select>`;
 $('mt').innerHTML=ITEMS.map((n,i)=>`<tr><td>${n}</td><td>${yn('mv'+i,'Vermutung '+n)}</td><td>${yn('me'+i,'Ergebnis '+n)}</td></tr>`).join('')+`<tr><td><input type="text" data-k="mown" placeholder="Eigener Gegenstand" aria-label="Eigener Gegenstand"></td><td>${yn('mvx','Vermutung eigener Gegenstand')}</td><td>${yn('mex','Ergebnis eigener Gegenstand')}</td></tr>`;
-function mw(){$('mw').innerHTML=`<tr><td>ohne Magnet</td><td>–</td><td><input type="text" data-k="w0b" inputmode="decimal" aria-label="Betrag ohne Magnet"></td></tr>`+Array.from({length:S.mw},(_,i)=>`<tr><td><input type="text" data-k="w${i+1}m" placeholder="z. B. Stabmagnet" aria-label="Magnet Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}a" placeholder="z. B. 5 cm" aria-label="Abstand Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}b" inputmode="decimal" aria-label="Betrag Zeile ${i+1}"></td></tr>`).join('');fill()}
+function mw(){$('mw').innerHTML=``+Array.from({length:S.mw},(_,i)=>`<tr><td><input type="text" data-k="w${i+1}m" placeholder="z. B. Zylindermagnet" aria-label="Magnet Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}a" placeholder="z. B. 5 cm" aria-label="Abstand Zeile ${i+1}"></td><td><input type="text" data-k="w${i+1}b" inputmode="decimal" aria-label="Betrag Zeile ${i+1}"></td></tr>`).join('');fill()}
+const RD=[2,3,4,5,6,8,10,15,20];
+$('rt').innerHTML='<thead><tr><th>Abstand in cm</th>'+RD.map(d=>`<th>${d}</th>`).join('')+'</tr></thead><tbody><tr><th scope="row">Betrag in µT</th>'+RD.map((d,i)=>`<td><input type="text" data-k="m${i}" inputmode="decimal" aria-label="Betrag bei ${d} cm" style="min-width:58px"></td>`).join('')+'</tr></tbody>';
+const num=v=>{const x=parseFloat(String(v??'').replace(/[^0-9,.\-]/g,'').replace(',','.'));return isFinite(x)?x:null};
+function plot(){const P=RD.map((d,i)=>[d,num(S.f['m'+i])]).filter(p=>p[1]!==null);const e=num(S.f.e_b);const ym=Math.max(60,e||0,...P.map(p=>p[1]))*1.1;const X=d=>60+d/20*540,Y=v=>330-v/ym*300;let ax='';for(let k=0;k<=5;k++){const v=ym/1.1*k/5;ax+=`<line x1="60" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="#e5e7eb"/><text x="54" y="${Y(v)+5}" text-anchor="end" font-size="14">${Math.round(v)}</text>`}RD.forEach(d=>{ax+=`<text x="${X(d)}" y="352" text-anchor="middle" font-size="14">${d}</text>`});const el=e?`<line x1="60" x2="600" y1="${Y(e)}" y2="${Y(e)}" stroke="#058a8a" stroke-width="2" stroke-dasharray="8 6"/><text x="596" y="${Y(e)-6}" text-anchor="end" font-size="14" fill="#058a8a">Erdmagnetfeld</text>`:'';const pl=P.length>1?`<polyline fill="none" stroke="#c62828" stroke-width="2.5" points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`:'';const pts=P.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#c62828"/>`).join('');$('plot').innerHTML=`<svg viewBox="0 0 620 380" role="img" aria-label="Diagramm Betrag über Abstand"><line x1="60" y1="30" x2="60" y2="330" stroke="#111"/><line x1="60" y1="330" x2="605" y2="330" stroke="#111"/>${ax}${el}${pl}${pts}<text x="332" y="374" text-anchor="middle" font-size="14">Abstand in cm</text><text x="16" y="20" font-size="14">B in µT</text></svg>`}
+document.addEventListener('input',e=>{const k=e.target.dataset?.k||'';if(/^m\d$|^e_b$/.test(k))plot()});
+$('og-add').onclick=()=>{S.og++;og();save()};
 $('mw-add').onclick=()=>{S.mw++;mw();save()};
 $('vg').innerHTML=VG.map(([q,e],i)=>`<tr><th scope="row">${q}</th><td>${e}</td><td><textarea data-k="vg${i}" aria-label="Magnetfeld: ${q}"></textarea></td></tr>`).join('');
 $('lt2').innerHTML=LT2.map(([a,o,_,b],i)=>esc(a)+`<select data-k="r${i}" aria-label="Lücke ${i+1}"><option value="">…</option>${o.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select>`+esc(b)).join(' ').replace(/ (<select data-k="r3")/,'$1');
@@ -287,7 +356,7 @@ $('chk2').onclick=()=>{let ok=0;LT2.forEach((l,i)=>{const s=document.querySelect
 const secs=[...document.querySelectorAll('.st')];
 function tabs(){$('tabs').innerHTML=secs.map(s=>`<button role="tab" data-tab="${s.id}" aria-selected="${s.id===S.tab}" class="${S.done[s.id]?'done':''}">${esc(s.dataset.t)} </button>`).join('');secs.forEach(s=>s.classList.toggle('on',s.id===S.tab))}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;tabs();save();window.scrollTo({top:$('tabs').offsetTop-4})});
-function doneCheck(){const f=S.f;S.done={t1:!!(S.photos.s1.length&&f.s1a&&f.s1b&&f.s1c),t2:Object.keys(S.nd).length===POS.length&&!!f.s2b,t3:ITEMS.every((n,i)=>f['me'+i])&&!!f.s3b&&!!f.s3c,t4:!!(f.w0b&&f.w1b&&f.s4a&&f.s4b&&f.s4c),t5:!!f.erg&&!!f.daumen};tabs()}
+function doneCheck(){const f=S.f;S.done={t1:!!(S.photos.s1.length&&f.s1a&&f.s1b&&f.s1c&&f.s1d),t2:Object.keys(S.ndb).length===POS.length&&!!(f.s2v&&f.s2r&&f.s2c&&f.s2b),t3:ITEMS.every((n,i)=>f['me'+i])&&!!f.s3b&&!!f.s3c,t4:!!(f.e_b&&RD.filter((d,i)=>f['m'+i]).length>=5&&f.s4n&&f.s4a&&f.s4b&&f.s4d&&f.s4c),t5:[0,1,2,3,4,5,6].every(i=>f['q'+i])&&!!f.erg&&!!f.daumen};tabs()}
 /* Skizzen */
 const R='#c62828',G='#2e7d32';
 function grid(g,W,H){g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#eef0f4';g.lineWidth=1;const s=W/16;for(let x=s;x<W;x+=s){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=s;y<H;y+=s){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
@@ -295,8 +364,10 @@ function lbl(g,t,x,y,s){g.fillStyle='#fff';g.font=`bold ${s}px Calibri,Arial,san
 function magnet(k,g,W,H){const u=W/100;
  if(k==='stab'){g.fillStyle=R;g.fillRect(32*u,H/2-5*u,18*u,10*u);g.fillStyle=G;g.fillRect(50*u,H/2-5*u,18*u,10*u);lbl(g,'N',41*u,H/2,6*u);lbl(g,'S',59*u,H/2,6*u)}
  if(k==='huf'){g.fillStyle='#8a8f96';g.fillRect(30*u,H/2-14*u,8*u,28*u);g.fillStyle=R;g.fillRect(30*u,H/2-14*u,36*u,8*u);g.fillStyle=G;g.fillRect(30*u,H/2+6*u,36*u,8*u);lbl(g,'N',61*u,H/2-10*u,5.5*u);lbl(g,'S',61*u,H/2+10*u,5.5*u)}
+ if(k==='erde'){const r=24*u,cx=W/2,cy=H/2;g.fillStyle='#d6e8f7';g.strokeStyle='#2b5d8a';g.lineWidth=2*u/4;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.stroke();g.setLineDash([4*u/4,4*u/4]);g.beginPath();g.moveTo(cx,cy-r-4*u);g.lineTo(cx,cy+r+4*u);g.stroke();g.setLineDash([]);g.fillStyle='#111';g.font=`${3.6*u}px Calibri,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('geografischer Nordpol',cx,cy-r-8*u);g.fillText('geografischer Südpol',cx,cy+r+8*u);g.fillStyle='#2b5d8a';g.fillText('Erde',cx+9*u,cy)}
  if(k==='zyl'){g.fillStyle='#2b2d31';g.beginPath();g.arc(W/2,H/2,13*u,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(W/2,H/2,3*u,0,7);g.fill()}}
-function strokes(k,g,W,H,lw,cur){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0b0d12';g.lineWidth=lw;for(const st of S.sk[k].concat(cur?[cur]:[])){g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(st.length===1)g.lineTo(st[0][0]*W+.5,st[0][1]*H);g.stroke()}}
+const PC={v:'#0b0d12',k:'#1565c0'};
+function strokes(k,g,W,H,lw,cur){g.lineCap='round';g.lineJoin='round';g.lineWidth=lw;const cs=(S.skc[k]||[]).concat(cur?[S.pen]:[]);S.sk[k].concat(cur?[cur]:[]).forEach((st,ix)=>{g.strokeStyle=PC[cs[ix]]||PC.v;g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x*W,y*H):g.moveTo(x*W,y*H));if(st.length===1)g.lineTo(st[0][0]*W+.5,st[0][1]*H);g.stroke()})}
 function render(k,g,W,H,lw,cur){grid(g,W,H);magnet(k,g,W,H);strokes(k,g,W,H,lw,cur)}
 const boxes=[...document.querySelectorAll('.cv')];
 boxes.forEach(box=>{const k=box.dataset.cv,cv=box.querySelector('canvas');let cur=null;
@@ -304,19 +375,30 @@ boxes.forEach(box=>{const k=box.dataset.cv,cv=box.querySelector('canvas');let cu
  const pt=e=>{const r=cv.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];draw()});
  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));draw()});
- const end=()=>{if(!cur)return;S.sk[k].push(cur);cur=null;draw();doneCheck();save()};
+ const end=()=>{if(!cur)return;S.sk[k].push(cur);(S.skc[k]=S.skc[k]||[]).length=S.sk[k].length-1;S.skc[k].push(S.pen);cur=null;draw();doneCheck();save()};
  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
- document.querySelector(`[data-undo="${k}"]`).onclick=()=>{S.sk[k].pop();draw();save()};
- document.querySelector(`[data-clr="${k}"]`).onclick=()=>{if(S.sk[k].length&&confirm('Zeichnung wirklich leeren?')){S.sk[k]=[];draw();save()}};
+ document.querySelector(`[data-undo="${k}"]`).onclick=()=>{S.sk[k].pop();if(S.skc[k])S.skc[k].length=S.sk[k].length;draw();save()};
+ document.querySelector(`[data-clr="${k}"]`).onclick=()=>{if(S.sk[k].length&&confirm('Zeichnung wirklich leeren?')){S.sk[k]=[];S.skc[k]=[];draw();save()}};
  new ResizeObserver(draw).observe(box)});
 /* Kompassnadeln */
-function cmp(){const n=POS.map(([L,x,y])=>{const a=S.nd[L];const nd=a===undefined?`<text x="0" y="7" text-anchor="middle" font-size="22" font-weight="700" fill="#888">?</text>`:`<g transform="rotate(${a*45})"><polygon points="0,-5 30,0 0,5" fill="${R}"/><polygon points="0,-5 -30,0 0,5" fill="#fff" stroke="#555" stroke-width="1.2"/><circle r="3.5" fill="#555"/></g>`;
- return `<g class="cp" transform="translate(${x},${y})" data-nd="${L}" role="button" tabindex="0" aria-label="Kompassnadel ${L} drehen"><circle r="38" fill="#f7f4ec" stroke="#9a8f74" stroke-width="2"/>${nd}<text x="${x<300?-46:x>300?46:0}" y="${x===300?(y<230?-44:54):-30}" text-anchor="middle" font-size="18" font-weight="700" fill="#111">${L}</text></g>`}).join('');
- $('cmp').innerHTML=`<svg viewBox="0 0 600 460" role="img" aria-label="Draufsicht Hufeisenmagnet mit Kompassnadeln A bis H"><rect x="255" y="120" width="90" height="220" fill="#8a8f96"/><rect x="262" y="140" width="76" height="90" fill="${R}"/><rect x="262" y="230" width="76" height="90" fill="${G}"/><rect x="250" y="108" width="100" height="40" fill="#b9bdc2" stroke="#555"/><rect x="250" y="312" width="100" height="40" fill="#b9bdc2" stroke="#555"/><text x="300" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="${R}">N</text><text x="300" y="339" text-anchor="middle" font-size="22" font-weight="700" fill="${G}">S</text>${n}</svg>`}
-const turn=L=>{S.nd[L]=((S.nd[L]??-1)+1)%8;cmp();doneCheck();save()};
-$('cmp').addEventListener('click',e=>{const g=e.target.closest('[data-nd]');if(g)turn(g.dataset.nd)});
-$('cmp').addEventListener('keydown',e=>{const g=e.target.closest('[data-nd]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(g.dataset.nd)}});
-$('cmp-r').onclick=()=>{if(confirm('Alle Nadeln zurücksetzen?')){S.nd={};cmp();doneCheck();save()}};
+function cmp1(id,key){const n=POS.map(([L,x,y])=>{const a=S[key][L];const nd=a===undefined?`<text x="0" y="7" text-anchor="middle" font-size="22" font-weight="700" fill="#888">?</text>`:`<g transform="rotate(${a*45})"><polygon points="0,-5 30,0 0,5" fill="${R}"/><polygon points="0,-5 -30,0 0,5" fill="#fff" stroke="#555" stroke-width="1.2"/><circle r="3.5" fill="#555"/></g>`;
+ return `<g class="cp" transform="translate(${x},${y})" data-nd="${L}" data-key="${key}" role="button" tabindex="0" aria-label="Kompassnadel ${L} drehen"><circle r="38" fill="#f7f4ec" stroke="#9a8f74" stroke-width="2"/>${nd}<text x="${x<300?-46:x>300?46:0}" y="${x===300?(y<230?-44:54):-30}" text-anchor="middle" font-size="18" font-weight="700" fill="#111">${L}</text></g>`}).join('');
+ $(id).innerHTML=`<svg viewBox="0 0 600 460" role="img" aria-label="Draufsicht Hufeisenmagnet mit Kompassnadeln A bis H"><rect x="255" y="120" width="90" height="220" fill="#8a8f96"/><rect x="262" y="140" width="76" height="90" fill="${R}"/><rect x="262" y="230" width="76" height="90" fill="${G}"/><rect x="250" y="108" width="100" height="40" fill="#b9bdc2" stroke="#555"/><rect x="250" y="312" width="100" height="40" fill="#b9bdc2" stroke="#555"/><text x="300" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="${R}">N</text><text x="300" y="339" text-anchor="middle" font-size="22" font-weight="700" fill="${G}">S</text>${n}</svg>`}
+function cmp(){cmp1('cmp','nd');cmp1('cmpb','ndb')}
+const turn=(key,L)=>{S[key][L]=((S[key][L]??-1)+1)%8;cmp();doneCheck();save()};
+['cmp','cmpb'].forEach(id=>{$(id).addEventListener('click',e=>{const g=e.target.closest('[data-nd]');if(g)turn(g.dataset.key,g.dataset.nd)});$(id).addEventListener('keydown',e=>{const g=e.target.closest('[data-nd]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(g.dataset.key,g.dataset.nd)}})});
+$('cmp-r').onclick=()=>{if(confirm('Vermutung zurücksetzen?')){S.nd={};cmp();doneCheck();save()}};
+$('cmpb-r').onclick=()=>{if(confirm('Beobachtung zurücksetzen?')){S.ndb={};cmp();doneCheck();save()}};
+$('cmpb-c').onclick=()=>{S.ndb=Object.assign({},S.nd);cmp();doneCheck();save()};
+function pens(){document.querySelectorAll('[data-pen]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.pen===S.pen)))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pen]');if(b){S.pen=b.dataset.pen;pens();save()}});
+/* Sicherung: Regeln */
+const SL=(i,o)=>`<select data-k="q${i}" aria-label="Lücke ${i+1}"><option value="">…</option>${o.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select>`;
+const NS=['Nordpol','Südpol'];const ANS5=[0,1,1,0,0,0,1];
+$('lt5').innerHTML=`<p>1. Außerhalb des Magneten verlaufen magnetische Feldlinien vom ${SL(0,NS)} zum ${SL(1,NS)}, innerhalb des Magneten vom ${SL(2,NS)} zum ${SL(3,NS)}.</p><p>2. Magnetische Feldlinien ${SL(4,['schneiden sich nicht','können sich schneiden'])}.</p><p>3. Magnetische Feldlinien sind ${SL(5,['geschlossene Linien','offene Linien'])}. Sie haben keinen Anfang und kein Ende.</p><p style="margin:0">4. Am geografischen Nordpol liegt (näherungsweise) der magnetische ${SL(6,NS)}.</p>`;
+$('chk5').onclick=()=>{let ok=0;ANS5.forEach((a,i)=>{const s=document.querySelector(`[data-k="q${i}"]`),r=s.value===String(a);s.classList.toggle('ok',r);s.classList.toggle('no',!!s.value&&!r);if(r)ok++});const fb=$('fb5');fb.className='fb '+(ok===ANS5.length?'ok':'no');fb.textContent=ok===ANS5.length?'Alle Regeln richtig!':`${ok} von ${ANS5.length} Lücken richtig.`};
+/* Rundgang */
+function og(){$('og').innerHTML=Array.from({length:S.og},(_,i)=>`<tr><td><input type="text" data-k="o${i}o" placeholder="z. B. am Heizkörper" aria-label="Ort ${i+1}"></td><td><input type="text" data-k="o${i}b" inputmode="decimal" aria-label="Betrag Ort ${i+1}"></td></tr>`).join('');fill()}
 /* Fotos */
 function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1000,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 function photos(){document.querySelectorAll('.photos').forEach(d=>{const k=d.dataset.p;d.innerHTML=S.photos[k].map((p,i)=>`<div class="ph"><img src="${p.src}" alt="${esc(p.cap||'Foto')}"><input type="text" data-cap="${k}|${i}" value="${esc(p.cap||'')}" placeholder="Was zeigt das Foto?" aria-label="Bildunterschrift"><button class="x" data-del="${k}|${i}">Foto löschen</button></div>`).join('')})}
@@ -337,7 +419,7 @@ document.addEventListener('pointerdown',e=>{if(prepped&&!e.target.closest('#b-pd
 $('b-pdf').onclick=()=>{unprep();prep();msg('Druckfenster wird geöffnet …');window.print()};
 function th(){document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.th===S.f.daumen)));const t={hoch:'👍 Daumen hoch',mittel:'👉 Daumen zur Seite',runter:'👎 Daumen runter'}[S.f.daumen];$('th-print').textContent='Mein Feedback: '+(t||'–')}
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;S.f.daumen=b.dataset.th;th();doneCheck();save()});
-mw();fill();cmp();th();photos();doneCheck();tabs();
+mw();og();fill();cmp();th();plot();pens();photos();doneCheck();tabs();
 }
 </script>
 </body>
