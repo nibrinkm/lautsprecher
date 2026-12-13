@@ -7,7 +7,7 @@
 <style>
 /* VOICE everyday, Lernsituation Physik: klar, sachlich, mit Wettbewerbs-Spannung
    IDEA ein Liniennetzplan vom Start (Wettbewerb) bis zur Endstation DIY-Lautsprecher
-   PICTURE eine dicke Linie mit 6 Stationen, dahinter Feldlinien, die zu Schallwellen werden
+   PICTURE eine dicke Linie mit 7 Stationen, dahinter Feldlinien, die zu Schallwellen werden
    COLOUR weiß/schwarz, Signalblau als Linie, Magnet rot/grün
    TYPE Systemschrift (keine externen Schriften, datenschutzfreundlich)
    LAYOUT Titel + QR-Code oben, Linie über volle Breite, Stationsdetail | Kriterien + QR-Codes; Handy: Linie senkrecht */
@@ -31,7 +31,7 @@ h3{font-size:17px;margin:0 0 6px}
 .card p{margin:0}
 .lab{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
 .map{overflow-x:auto;padding-bottom:6px}
-.track{display:grid;grid-template-columns:repeat(8,minmax(118px,1fr));list-style:none;margin:0;padding:0;min-width:900px}
+.track{display:grid;grid-template-columns:repeat(9,minmax(112px,1fr));list-style:none;margin:0;padding:0;min-width:1008px}
 .st{position:relative;padding:62px 6px 0;text-align:center}
 .st::before{content:"";position:absolute;top:24px;left:0;right:0;height:12px;background:var(--inf)}
 .st:first-child::before{left:50%}.st:last-child::before{right:50%}
@@ -100,29 +100,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const LINKS={
  fragen:{titel:'Fragenspeicher',text:'Eure Fragen zur Lernsituation',url:'https://www.taskcards.de/#/board/0519d46c-6d8e-4288-bc99-c9782b5dbdcc?token=3aaf3780-e988-43ac-afc2-38737ae93c36'}
 };
-/* Arbeitsblätter je Stunde (1 bis 6): Link und Hinweistext */
+/* Arbeitsblätter je Stunde (1 bis 7): Link und Hinweistext */
 const AB=[
  {url:'https://nibrinkm.github.io/lautsprecher/M2-Aufbau-Lautsprecher.html',text:'Hier geht es zum Arbeitsblatt zum Aufbau des Lautsprechers. Lade die fertige PDF anschließend in Moodle hoch.'}, // Stunde 1
  {url:'https://nibrinkm.github.io/lautsprecher/M3-Stationsarbeit-Magnetfeld.html',text:'Hier geht es zum Arbeitsblatt zur Stationsarbeit Magnetfeld. Lade die fertige PDF anschließend in Moodle hoch.'}, // Stunde 2
  null, // Stunde 3
  null, // Stunde 4
  null, // Stunde 5
- null  // Stunde 6
+ null, // Stunde 6
+ null  // Stunde 7
 ];
-/* Selbstcheck „Das kann ich“: Link zum LearningSnack je Stunde (1 bis 6) */
+/* Selbstcheck „Das kann ich“: Link zum LearningSnack je Stunde (1 bis 7) */
 const KANN=[
  'https://www.learningsnacks.de/share/608262/19530feff7fada7215b90951d1bd1fabed0bfc4d', // Stunde 1
  'https://www.learningsnacks.de/share/609407/ecd9be699af71aae0819c1f37359cc9a7ee8e64e', // Stunde 2
  '', // Stunde 3
  '', // Stunde 4
  '', // Stunde 5
- ''  // Stunde 6
+ '', // Stunde 6
+ ''  // Stunde 7
 ];
 /* ==================================== */
 const S=[
 {titel:'Was steckt im Lautsprecher?',leitfrage:'Worum geht es im Wettbewerb, und wie ist ein Lautsprecher aufgebaut?',inhalte:['Handlungssituation und Wettbewerb kennenlernen','Überblick über die Lernsituation mit dem Advance Organizer','Kriterien für den Wettbewerb sammeln','Aufbau eines echten Lautsprechers untersuchen','Bauteile und ihre Aufgaben mit der Animation erklären'],produkt:'Kriterienliste und beschriftete Skizze des Lautsprecheraufbaus',begriffe:['Wettbewerb','Membran','Schwingspule','Magnet']},
 {titel:'Warum braucht der Lautsprecher einen Magneten?',leitfrage:'Warum braucht ein Lautsprecher einen Magneten – und warum sitzt die Spule so nah daran?',inhalte:['Stationsarbeit in Gruppen','Station 1: Feldlinienbilder mit der Magnetnadel-Platte und dem 3D-Modell','Station 2: Feldrichtung mit Kompassnadeln bestimmen, die Erde als Magnet','Station 3: Welche Stoffe sind magnetisch?','Station 4: Erdmagnetfeld und Magnete mit dem Smartphone messen','Regeln für magnetische Feldlinien'],produkt:'Stationsarbeitsblatt mit Feldlinienbildern, Messwerten und den Regeln für magnetische Feldlinien',begriffe:['Magnetpole','Feldlinien','Erdmagnetfeld']},
-{titel:'Warum bewegt sich die Membran?',leitfrage:'Wie entsteht aus Strom eine Kraft auf die Schwingspule?',inhalte:['Versuch von Oersted: Strom erzeugt ein Magnetfeld','Rechte-Faust-Regel: Magnetfeld von Leiter und Spule','Leiterschaukel: Kraft auf einen stromdurchflossenen Leiter','Drei-Finger-Regel','Batterie am Lautsprecher: Die Membran springt vor oder zurück'],produkt:'Erklärskizze: Warum bewegt sich die Membran?',begriffe:['Oersted','Drei-Finger-Regel','Kraft auf Leiter']},
+{titel:'Wie macht der Strom ein Magnetfeld?',leitfrage:'Warum wird die Schwingspule zum Magneten, wenn Strom fließt?',inhalte:['Versuch von Oersted: Strom erzeugt ein Magnetfeld','Rechtsschraubenregel: Richtung des Magnetfelds um einen Leiter','Magnetfeld einer Spule: Überlagerung der Felder der einzelnen Windungen','Mehr Windungen, stärkeres Feld'],produkt:'Skizzen und Merksätze: Magnetfeld von Leiter und Spule',begriffe:['Oersted','Rechts\u00ADschrauben\u00ADregel','Spule']},
+{titel:'Warum bewegt sich die Membran?',leitfrage:'Wie entsteht aus Strom eine Kraft auf die Schwingspule?',inhalte:['Leiterschaukel: Kraft auf einen stromdurchflossenen Leiter','Drei-Finger-Regel: Richtung der Kraft bestimmen','Batterie am Lautsprecher: Die Membran springt vor oder zurück'],produkt:'Erklärskizze: Warum bewegt sich die Membran?',begriffe:['Leiterschaukel','Drei-Finger-Regel','Kraft auf Leiter']},
 {titel:'Wie stark drückt die Spule?',leitfrage:'Wovon hängt die Kraft auf die Spule ab – und was heißt das für unseren Lautsprecher?',inhalte:['Vermutungen: Wovon hängt die Kraft ab?','Stromwaage: Aufbau und Messprinzip','Messreihen F(I) und F(l) auswerten','Kraft auf den Leiter: F = B · I · l','Magnetische Flussdichte B, Einheit Tesla','Bauregeln für unseren Lautsprecher ableiten'],produkt:'Bauregeln für unseren Lautsprecher',begriffe:['Stromwaage','Flussdichte B','Tesla']},
 {titel:'Wir bauen unseren Lautsprecher',leitfrage:'Welche Bauweise wählen wir, und wie setzen wir sie um?',inhalte:['Bauplan je Gruppe: Aufbau und Materialien festlegen und begründen','Lautsprecher nach eigenem Bauplan bauen','An eine Tonquelle anschließen, erster Test','Bau mit Fotos dokumentieren'],produkt:'Fertiger Lautsprecher mit Bauplan',begriffe:['Schwingspule','Membran','Bauplan']},
 {titel:'Testen, Wettbewerb und Rückblick',leitfrage:'Welcher Kurs hat die besseren Lautsprecher – und können wir erklären, warum?',inhalte:['Lautstärke messen: gleicher Ton, gleicher Abstand','Kursvergleich: Lautsprecher und Steckbriefe bewerten','Rückblick auf die Leitfrage','Feedback zur Lernsituation'],produkt:'Steckbrief, Ergebnis des Kursvergleichs und Feedback',begriffe:['Schallpegel','Kursvergleich','Feedback']}];
